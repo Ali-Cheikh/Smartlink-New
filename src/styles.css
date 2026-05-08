@@ -1,0 +1,190 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-low: var(--surface-low);
+  --color-surface-lowest: var(--surface-lowest);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-container: var(--primary-container);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-sl-magenta: #B832B8;
+  --color-sl-magenta-deep: #7A1A7A;
+  --color-sl-magenta-light: #D966D9;
+  --color-sl-yellow: #FFE01B;
+  --color-sl-yellow-deep: #B29B00;
+  --color-sl-yellow-light: #FFF176;
+  --color-sl-blue: #00B8FF;
+  --color-sl-blue-deep: #0077A8;
+  --color-sl-blue-light: #66D4FF;
+  --color-sl-red: #E63946;
+  --color-sl-red-deep: #A01F2A;
+  --color-sl-red-light: #F07078;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-black-soft: #1A1A1A;
+  --color-black-muted: #333333;
+
+  --color-gold: var(--sl-yellow);
+  --color-gold-foreground: #000000;
+  --color-gold-deep: #B29B00;
+  --color-ivory: var(--ivory);
+
+  --color-destructive: #E63946;
+  --color-destructive-foreground: #FFFFFF;
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: Aptos, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: Aptos, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --shadow-elegant: 0 20px 60px -25px color-mix(in oklab, #7A1A7A 40%, transparent);
+  --shadow-soft: 0 8px 30px -12px color-mix(in oklab, #0077A8 20%, transparent);
+}
+
+:root {
+  --radius: 0.75rem;
+  --ivory: #FFFFFF;
+  --background: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-low: #F5F5F5;
+  --surface-lowest: #FFFFFF;
+  --foreground: #000000;
+  --card: #FFFFFF;
+  --card-foreground: #000000;
+  --popover: #FFFFFF;
+  --popover-foreground: #000000;
+
+  --primary: #B832B8;
+  --primary-foreground: #FFFFFF;
+  --primary-container: #7A1A7A;
+
+  --secondary: #00B8FF;
+  --secondary-foreground: #000000;
+
+  --accent: #FFE01B;
+  --accent-foreground: #000000;
+
+  --muted: #EBEBEB;
+  --muted-foreground: #333333;
+
+  --border: #D9D9D9;
+  --input: #F5F5F5;
+  --ring: #B832B8;
+
+  --gradient-primary: linear-gradient(135deg, #B832B8, #7A1A7A);
+  --gradient-blue: linear-gradient(135deg, #00B8FF, #0077A8);
+  --gradient-yellow: linear-gradient(135deg, #FFE01B, #B29B00);
+  --gradient-gold: linear-gradient(135deg, #FFE01B, #B29B00);
+  --gradient-red: linear-gradient(135deg, #E63946, #A01F2A);
+  --glass-bg: color-mix(in srgb, #FFFFFF 78%, transparent);
+}
+
+.dark {
+  --background: #000000;
+  --surface: #000000;
+  --surface-low: #1A1A1A;
+  --surface-lowest: #333333;
+  --foreground: #FFFFFF;
+  --card: #1A1A1A;
+  --card-foreground: #FFFFFF;
+  --popover: #1A1A1A;
+  --popover-foreground: #FFFFFF;
+  --primary: #00B8FF;
+  --primary-foreground: #000000;
+  --primary-container: #0077A8;
+  --secondary: #B832B8;
+  --secondary-foreground: #FFFFFF;
+  --muted: #333333;
+  --muted-foreground: #EBEBEB;
+  --border: #333333;
+  --input: #1A1A1A;
+  --ring: #00B8FF;
+  --gradient-primary: linear-gradient(135deg, #00B8FF, #B832B8);
+  --glass-bg: color-mix(in srgb, #000000 70%, transparent);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-foreground);
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    color: #000000;
+  }
+  [dir="rtl"] {
+    font-family: "Noto Sans Arabic", Aptos, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+  .bg-gradient-primary  { background-image: var(--gradient-primary); }
+  .bg-gradient-blue     { background-image: var(--gradient-blue); }
+  .bg-gradient-yellow   { background-image: var(--gradient-yellow); }
+  .bg-gradient-gold     { background-image: var(--gradient-gold); }
+  .bg-gradient-red      { background-image: var(--gradient-red); }
+  .shadow-elegant       { box-shadow: var(--shadow-elegant); }
+  .shadow-soft          { box-shadow: var(--shadow-soft); }
+
+  .bg-sl-magenta        { background-color: #B832B8; }
+  .bg-sl-magenta-deep   { background-color: #7A1A7A; }
+  .bg-sl-magenta-light  { background-color: #D966D9; }
+  .text-sl-magenta      { color: #B832B8; }
+  .bg-sl-yellow         { background-color: #FFE01B; }
+  .bg-sl-yellow-deep    { background-color: #B29B00; }
+  .bg-sl-yellow-light   { background-color: #FFF176; }
+  .text-sl-yellow       { color: #FFE01B; }
+  .bg-sl-blue           { background-color: #00B8FF; }
+  .bg-sl-blue-deep      { background-color: #0077A8; }
+  .bg-sl-blue-light     { background-color: #66D4FF; }
+  .text-sl-blue         { color: #00B8FF; }
+  .bg-sl-red            { background-color: #E63946; }
+  .bg-sl-red-deep       { background-color: #A01F2A; }
+  .bg-sl-red-light      { background-color: #F07078; }
+  .text-sl-red          { color: #E63946; }
+  .bg-sl-black          { background-color: #000000; }
+  .bg-sl-white          { background-color: #FFFFFF; }
+  .text-sl-black        { color: #000000; }
+  .text-sl-white        { color: #FFFFFF; }
+
+  .rtl-flip { direction: ltr !important; }
+  [dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+  .origin-start { transform-origin: left; }
+  [dir="rtl"] .origin-start { transform-origin: right; }
+}
