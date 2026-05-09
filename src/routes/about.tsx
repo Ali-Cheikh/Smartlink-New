@@ -165,11 +165,11 @@ function AboutPage() {
                 </div>
                 <h3 className="mt-6 font-display text-xl font-bold">{t("about.ourOffice")}</h3>
                 <p className="mt-3 text-sm text-primary-foreground/80">{t("about.portraitCaption")}</p>
-                <img
+                {/* <img
                   src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&fit=crop"
                   alt={t("about.teamImageAlt")}
                   className="mt-6 w-full rounded-2xl object-cover border-2 border-white/20"
-                />
+                /> */}
               </aside>
             </div>
           </div>

@@ -9,6 +9,7 @@ import {
   X,
   Plus,
   ArrowRight,
+  Loader2,
 } from "lucide-react";
 import { submitToAppsScript, generateOrderId } from "@/lib/appsScript";
 import { countWords, extractTextFromFile } from "@/utils/wordCount";
@@ -60,8 +61,7 @@ function QuotePage() {
   });
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Supported languages and services/industries could come from translations or static lists.
-  // Here we use translation keys to populate dropdowns.
+  // Supported languages and services/industries
   const languages = ["en", "fr", "ar", "de", "es", "it", "pt", "zh", "ja"] as const;
   const serviceTypes = ["sworn", "dtp", "certification", "quality", "localization", "interpreting"] as const;
   const industries = ["legal", "financial", "medical", "government", "ngo", "corporate", "energy", "technical", "realEstate", "academic"] as const;
@@ -71,7 +71,7 @@ function QuotePage() {
 
     const addedFiles: FileEntry[] = Array.from(newFiles).map((file) => ({
       file,
-      id: Math.random().toString(36).substr(2, 9),
+      id: Math.random().toString(36).substring(2, 11),
       status: "pending",
     }));
 
@@ -83,7 +83,6 @@ function QuotePage() {
       const isImage = /\.(jpg|jpeg|png|gif|webp|bmp|tiff?)$/i.test(f.name);
       try {
         if (isImage) {
-          // No word extraction for images
           updateFileEntry(entry.id, { status: "done", wordCount: null, error: "Image file – word count unavailable" });
           continue;
         }
@@ -119,7 +118,6 @@ function QuotePage() {
     setLoading(true);
     const orderId = generateOrderId("Q");
 
-    // Build a summary of all files and word counts
     const fileSummary = files.map((f) => ({
       name: f.file.name,
       size: f.file.size,
@@ -139,7 +137,6 @@ function QuotePage() {
     };
 
     try {
-      // Submit to Apps Script with all files (if needed)
       const fileList = files.map((f) => f.file);
       await submitToAppsScript(payload, fileList);
       setSubmitted(true);
@@ -153,31 +150,31 @@ function QuotePage() {
 
   return (
     <>
-      <section className="relative bg-surface py-16 lg:py-24">
+      {/* Hero Section */}
+      <section className="relative bg-surface py-12 lg:py-20 overflow-hidden">
         <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-gradient-gold/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-gradient-primary/10 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="max-w-3xl">
             <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
               {t("nav.quote")}
             </span>
-            <h1 className="mt-4 font-display text-5xl font-extrabold text-primary sm:text-6xl">
+            <h1 className="mt-4 font-display text-4xl font-extrabold text-primary sm:text-5xl lg:text-6xl break-words">
               {t("quote.title")}
             </h1>
-            <p className="mt-4 text-lg text-muted-foreground sm:text-xl">
+            <p className="mt-4 text-base text-muted-foreground sm:text-xl">
               {t("quote.subtitle")}
             </p>
-            {/* Account prompt */}
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to="/portal/login"
-                className="inline-flex items-center gap-2 rounded-full bg-surface-lowest px-5 py-2 text-sm font-semibold text-primary shadow-soft hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-full bg-surface-lowest px-5 py-2 text-sm font-semibold text-primary shadow-soft hover:bg-white transition-colors"
               >
                 {t("quote.account.login")} <ArrowRight size={14} />
               </Link>
               <Link
                 to="/portal/register"
-                className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-white/50 px-5 py-2 text-sm font-semibold text-muted-foreground hover:text-primary"
+                className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-white/50 px-5 py-2 text-sm font-semibold text-muted-foreground hover:text-primary transition-colors"
               >
                 {t("quote.account.register")}
               </Link>
@@ -186,10 +183,11 @@ function QuotePage() {
         </div>
       </section>
 
-      <section className="bg-surface-low pb-24 pt-6 lg:pb-16 lg:py-10">
-        <div className="mx-auto max-w-4xl px-6 lg:px-10">
+      {/* Form Section */}
+      <section className="bg-surface-low pb-20 pt-6 lg:pb-24">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-10">
           {submitted ? (
-            <div className="rounded-3xl bg-surface-lowest p-8 text-center shadow-elegant sm:p-12">
+            <div className="rounded-3xl bg-surface-lowest p-6 text-center shadow-elegant sm:p-12">
               <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gold-deep/10">
                 <CheckCircle2 className="h-8 w-8 text-gold-deep" />
               </div>
@@ -207,9 +205,9 @@ function QuotePage() {
               </Link>
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="space-y-10">
-              {/* Section 1: Files */}
-              <div className="rounded-3xl bg-surface-lowest p-6 shadow-elegant sm:p-8">
+            <form onSubmit={onSubmit} className="space-y-8">
+              {/* Files Section */}
+              <div className="rounded-3xl bg-surface-lowest p-5 shadow-elegant sm:p-8">
                 <h2 className="flex items-center gap-3 font-display text-2xl font-bold text-primary">
                   <UploadCloud className="h-6 w-6 text-gold-deep" />
                   {t("quote.upload.title")}
@@ -218,9 +216,9 @@ function QuotePage() {
                   {t("quote.upload.desc")} {t("quote.upload.multiple")}
                 </p>
 
-                {/* Drop zone */}
+                {/* Dropzone */}
                 <div
-                  className="mt-6 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border/60 bg-surface-low p-8 transition-colors hover:border-gold-deep/40"
+                  className="group mt-6 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border/60 bg-surface-low p-6 transition-all hover:border-gold-deep/40 hover:bg-surface-lowest md:p-8"
                   onClick={() => fileInputRef.current?.click()}
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => {
@@ -228,11 +226,11 @@ function QuotePage() {
                     handleFileChange(e.dataTransfer.files);
                   }}
                 >
-                  <UploadCloud size={40} className="text-gold-deep/60" />
-                  <p className="mt-3 text-sm font-medium text-foreground">
+                  <UploadCloud size={40} className="text-gold-deep/60 transition-transform group-hover:scale-105" />
+                  <p className="mt-3 text-center text-sm font-medium text-foreground">
                     {t("quote.upload.drop")}
                   </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
+                  <p className="mt-1 text-center text-xs text-muted-foreground">
                     {t("quote.upload.fileTypes")} – {t("quote.upload.maxSize")}
                   </p>
                   <input
@@ -245,49 +243,56 @@ function QuotePage() {
                   />
                 </div>
 
-                {/* File list */}
+                {/* File List */}
                 {files.length > 0 && (
-                  <div className="mt-6 space-y-3">
+                  <div className="mt-6 space-y-3 max-h-80 overflow-y-auto pr-1">
                     {files.map((entry) => (
                       <div
                         key={entry.id}
-                        className="flex items-center justify-between rounded-xl bg-surface-low p-4"
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-surface-low p-3 transition-all hover:bg-surface"
                       >
-                        <div className="flex items-center gap-3 min-w-0">
+                        <div className="flex items-center gap-3 min-w-0 flex-1">
                           {entry.file.name.match(/\.(jpg|jpeg|png|gif|webp)$/i) ? (
-                            <ImageIcon size={20} className="text-muted-foreground" />
+                            <ImageIcon size={20} className="flex-shrink-0 text-muted-foreground" />
                           ) : (
-                            <FileText size={20} className="text-muted-foreground" />
+                            <FileText size={20} className="flex-shrink-0 text-muted-foreground" />
                           )}
-                          <div className="truncate">
-                            <p className="text-sm font-medium truncate">{entry.file.name}</p>
-                            {entry.status === "uploading" && (
-                              <p className="text-xs text-amber-600">Processing...</p>
-                            )}
-                            {entry.wordCount != null && entry.status === "done" && (
-                              <p className="text-xs text-green-700">
-                                {entry.wordCount.toLocaleString()} words
-                              </p>
-                            )}
-                            {entry.error && (
-                              <p className="text-xs text-amber-600">{entry.error}</p>
-                            )}
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-medium truncate" title={entry.file.name}>
+                              {entry.file.name}
+                            </p>
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5">
+                              {entry.status === "uploading" && (
+                                <span className="inline-flex items-center gap-1 text-xs text-amber-600">
+                                  <Loader2 size={12} className="animate-spin" />
+                                  Processing...
+                                </span>
+                              )}
+                              {entry.wordCount != null && entry.status === "done" && (
+                                <span className="text-xs text-green-700">
+                                  {entry.wordCount.toLocaleString()} words
+                                </span>
+                              )}
+                              {entry.error && (
+                                <span className="text-xs text-amber-600">{entry.error}</span>
+                              )}
+                            </div>
                           </div>
                         </div>
                         <button
                           type="button"
                           onClick={() => removeFile(entry.id)}
-                          className="ml-2 rounded-full p-1 text-muted-foreground hover:text-red-500"
+                          className="flex-shrink-0 self-end sm:self-center rounded-full p-2 text-muted-foreground transition-colors hover:bg-red-50 hover:text-red-500"
+                          aria-label="Remove file"
                         >
                           <X size={16} />
                         </button>
                       </div>
                     ))}
-                    {/* Add more button */}
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-border/60 py-3 text-sm font-medium text-muted-foreground hover:border-gold-deep/40 hover:text-primary"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-border/60 bg-surface-low/50 py-3 text-sm font-medium text-muted-foreground transition-all hover:border-gold-deep/40 hover:bg-surface-low hover:text-primary"
                     >
                       <Plus size={16} />
                       Add more files
@@ -296,12 +301,12 @@ function QuotePage() {
                 )}
               </div>
 
-              {/* Section 2: Project details */}
-              <div className="rounded-3xl bg-surface-lowest p-6 shadow-elegant sm:p-8">
+              {/* Project Details */}
+              <div className="rounded-3xl bg-surface-lowest p-5 shadow-elegant sm:p-8">
                 <h2 className="font-display text-2xl font-bold text-primary">
                   {t("quote.project.title")}
                 </h2>
-                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <div className="mt-6 grid gap-5 sm:grid-cols-2">
                   <SelectField
                     label={t("quote.project.sourceLang")}
                     name="sourceLang"
@@ -353,12 +358,12 @@ function QuotePage() {
                 </div>
               </div>
 
-              {/* Section 3: Contact info */}
-              <div className="rounded-3xl bg-surface-lowest p-6 shadow-elegant sm:p-8">
+              {/* Contact Information */}
+              <div className="rounded-3xl bg-surface-lowest p-5 shadow-elegant sm:p-8">
                 <h2 className="font-display text-2xl font-bold text-primary">
                   {t("quote.steps.contact")}
                 </h2>
-                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <div className="mt-6 grid gap-5 sm:grid-cols-2">
                   <InputField
                     label={t("quote.upload.name")}
                     name="name"
@@ -387,26 +392,33 @@ function QuotePage() {
                     value={formData.phone}
                     onChange={handleInputChange}
                   />
-                </div>
-                <div className="mt-4">
-                  <TextareaField
-                    label={t("quote.upload.message")}
-                    name="message"
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    rows={4}
-                    placeholder={t("quote.upload.message")}
-                  />
+                  <div className="sm:col-span-2">
+                    <TextareaField
+                      label={t("quote.upload.message")}
+                      name="message"
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      rows={4}
+                      placeholder={t("quote.upload.message")}
+                    />
+                  </div>
                 </div>
               </div>
 
-              {/* Submit */}
+              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-full bg-gradient-primary px-6 py-4 text-base font-semibold text-primary-foreground shadow-elegant transition-all hover:scale-105 disabled:opacity-50"
+                className="w-full rounded-full bg-gradient-primary px-6 py-4 text-base font-semibold text-primary-foreground shadow-elegant transition-all hover:scale-[1.02] active:scale-100 disabled:opacity-60 disabled:hover:scale-100 flex items-center justify-center gap-2"
               >
-                {loading ? t("quote.sending") : t("quote.upload.submit")}
+                {loading ? (
+                  <>
+                    <Loader2 size={20} className="animate-spin" />
+                    {t("quote.sending")}
+                  </>
+                ) : (
+                  t("quote.upload.submit")
+                )}
               </button>
             </form>
           )}
@@ -416,7 +428,7 @@ function QuotePage() {
   );
 }
 
-// ===== Reusable form field components =====
+// ===== Reusable Styled Form Components =====
 function InputField({
   label,
   name,
@@ -430,7 +442,7 @@ function InputField({
       <input
         name={name}
         {...rest}
-        className="w-full rounded-xl border border-border/60 bg-surface-low px-4 py-3 text-base text-foreground outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20"
+        className="w-full rounded-xl border border-border/60 bg-surface-low px-4 py-3 text-base text-foreground outline-none transition-all focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20"
       />
     </label>
   );
@@ -449,7 +461,7 @@ function TextareaField({
       <textarea
         name={name}
         {...rest}
-        className="w-full rounded-xl border border-border/60 bg-surface-low px-4 py-3 text-base text-foreground outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20 resize-none"
+        className="w-full rounded-xl border border-border/60 bg-surface-low px-4 py-3 text-base text-foreground outline-none transition-all focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20 resize-none"
       />
     </label>
   );
@@ -477,9 +489,9 @@ function SelectField({
         name={name}
         value={value}
         onChange={onChange}
-        className="w-full rounded-xl border border-border/60 bg-surface-low px-4 py-3 text-base text-foreground outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20"
+        className="w-full rounded-xl border border-border/60 bg-surface-low px-4 py-3 text-base text-foreground outline-none transition-all focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20"
       >
-        <option value="">--</option>
+        <option value="">— Select —</option>
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>
             {opt.label}
