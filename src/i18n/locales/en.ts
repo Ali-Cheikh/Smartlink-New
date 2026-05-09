@@ -103,12 +103,22 @@ export const en = {
     title: "Our Services",
     subtitle: "B2B Translation & Localization",
     message: "Certified language services for legal, financial, medical, and technical industries.",
+
+    // Existing keys from old structure – kept for backward compatibility
     certified: { title: "Sworn / Certified", desc: "Court‑admissible, apostille‑ready." },
     business: { title: "Corporate & Financial", desc: "Reports, contracts, investor communications." },
     medical: { title: "Medical & Pharma", desc: "Clinical trials, regulatory submissions." },
     legal: { title: "Legal & Administrative", desc: "Contracts, patents, notarizations." },
     technical: { title: "Technical & Industrial", desc: "Manuals, specifications, engineering." },
     interpreting: { title: "Interpreting", desc: "Remote, on‑site, consecutive, simultaneous." },
+
+    // ** New keys required by the bento grid and detail pages **
+    sworn: { title: "Sworn / Certified Translation", desc: "Court‑admissible, apostille‑ready translations." },
+    dtp: { title: "DTP & Formatting", desc: "Multilingual desktop publishing and typesetting." },
+    certification: { title: "Certification Services", desc: "Notarization prep, legalization support." },
+    quality: { title: "Quality & Editorial", desc: "Proofreading, editing, terminology management." },
+    localization: { title: "Localization & Transcreation", desc: "Culture‑aware marketing and product adaptation." },
+
     fixedRate: "Fixed rate",
     fixedPrice: {
       eyebrow: "Transparent pricing",
