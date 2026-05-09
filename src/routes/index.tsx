@@ -1,3 +1,4 @@
+// index.tsx (full file)
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { PricingTable } from "@/components/PricingTable";
@@ -41,7 +42,7 @@ export const Route = createFileRoute("/")({
 });
 
 const IMAGE_SOURCES = {
-  hero: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80", // modern office
+  hero: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80",
   caseMedical: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80",
   caseImmigration: "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=600&q=80",
   caseBusiness: "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=600&q=80",
@@ -89,14 +90,13 @@ function HomePage() {
 
   return (
     <>
-      <ClickSpark sparkColor="#B832B8" sparkSize={17} sparkRadius={20} sparkCount={8} duration={400}>
-        {/* Hero – split layout, large image right */}
+      <ClickSpark sparkColor="#D25A38" sparkSize={17} sparkRadius={20} sparkCount={8} duration={400}>
         <section className="relative overflow-hidden bg-surface">
           <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-gradient-gold/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-gradient-primary/10 blur-3xl" />
           <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-24">
             <div className="flex flex-col justify-center">
-              <span className="text-sm font-semibold uppercase tracking-[0.22em] text-gold-deep">{t("hero.eyebrow")}</span>
+              <span className="text-sm font-semibold uppercase tracking-[0.22em] text-accent">{t("hero.eyebrow")}</span>
               <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-primary sm:text-5xl lg:text-4xl">
                 {t("hero.headline")}
               </h1>
@@ -121,7 +121,6 @@ function HomePage() {
               <div className="overflow-hidden rounded-3xl border border-border/30 shadow-elegant">
                 <img src={IMAGE_SOURCES.hero} alt="Smartlink enterprise translation" className="h-full w-full object-cover" loading="lazy" />
               </div>
-              {/* Decorative floating badge */}
               <div className="absolute -bottom-6 -left-6 rounded-2xl bg-white p-4 shadow-elegant rotate-3">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-gold">
@@ -129,7 +128,7 @@ function HomePage() {
                   </div>
                   <div>
                     <div className="text-lg font-bold text-primary">99.8%</div>
-                    <div className="text-xs text-muted-foreground">Client satisfaction</div>
+                    <div className="text-xs text-muted-foreground">{t("about.statAccuracy")}</div>
                   </div>
                 </div>
               </div>
@@ -137,19 +136,16 @@ function HomePage() {
           </div>
         </section>
 
-        {/* Trust bar – carousel of certifications (unchanged but restyled) */}
         <section className="bg-surface-low py-8 border-y border-border/20">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            {/* ... Carousel component imported ... */}
-            <Carousel /> {/* We'll import it */}
+            <Carousel />
           </div>
         </section>
 
-        {/* Explore: Tabbed bento grid */}
         <section className="bg-surface py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <div className="text-center">
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">{t("home.explore.eyebrow")}</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">{t("home.explore.eyebrow")}</span>
               <h2 className="mt-4 font-display text-4xl font-extrabold text-primary sm:text-5xl">{t("home.explore.title")}</h2>
               <p className="mt-4 text-base text-muted-foreground">{t("home.explore.subtitle")}</p>
             </div>
@@ -172,10 +168,9 @@ function HomePage() {
               </button>
             </div>
 
-            {/* Bento grid for services */}
             {activeTab === "services" && (
               <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {serviceItems.map((item, idx) => {
+                {serviceItems.map((item) => {
                   const isLarge = item.size === "lg";
                   return (
                     <div
@@ -184,12 +179,12 @@ function HomePage() {
                         isLarge ? "lg:col-span-2 lg:row-span-1" : ""
                       }`}
                     >
-                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-deep/10 text-gold-deep">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/10 text-accent">
                         <item.Icon size={28} strokeWidth={2} />
                       </div>
                       <h3 className="mt-6 text-xl font-bold text-primary">{item.title}</h3>
                       <p className="mt-2 text-sm text-muted-foreground">{item.desc}</p>
-                      <Link to="/services" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold-deep hover:text-primary">
+                      <Link to="/services" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent">
                         {t("home.explore.serviceCardCta")} <ArrowRight size={16} />
                       </Link>
                     </div>
@@ -198,17 +193,16 @@ function HomePage() {
               </div>
             )}
 
-            {/* Dense grid for industries */}
             {activeTab === "industries" && (
               <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 {industryItems.map((item) => (
                   <div key={item.key} className="group flex flex-col items-start rounded-2xl bg-surface-lowest p-5 shadow-soft transition-all hover:-translate-y-1 hover:shadow-elegant">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-deep/10 text-gold-deep">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
                       <item.Icon size={20} strokeWidth={2} />
                     </div>
                     <h4 className="mt-4 text-base font-semibold text-primary">{item.title}</h4>
                     <p className="mt-1 text-xs text-muted-foreground">{item.desc}</p>
-                    <Link to="/quote" className="mt-3 text-xs font-semibold text-gold-deep hover:text-primary">
+                    <Link to="/quote" className="mt-3 text-xs font-semibold text-primary hover:text-accent">
                       {t("home.explore.industryCardCta")}
                     </Link>
                   </div>
@@ -218,12 +212,11 @@ function HomePage() {
           </div>
         </section>
 
-        {/* Use Cases – horizontal scroll on mobile */}
         <section className="bg-surface-low py-16 lg:py-24">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <div className="flex items-end justify-between">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">{t("home.useCases.eyebrow")}</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">{t("home.useCases.eyebrow")}</span>
                 <h2 className="mt-4 font-display text-4xl font-extrabold text-primary sm:text-5xl">{t("home.useCases.title")}</h2>
                 <p className="mt-4 text-base text-muted-foreground">{t("home.useCases.subtitle")}</p>
               </div>
@@ -244,7 +237,7 @@ function HomePage() {
                   <div className="p-6">
                     <h3 className="text-xl font-bold text-primary">{item.title}</h3>
                     <p className="mt-2 text-sm text-muted-foreground">{item.desc}</p>
-                    <Link to="/quote" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold-deep hover:text-primary">
+                    <Link to="/quote" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent">
                       {t("home.useCases.cardCta")} <ArrowRight size={14} />
                     </Link>
                   </div>
@@ -254,19 +247,11 @@ function HomePage() {
           </div>
         </section>
 
-        {/* How We Work – timeline with connecting lines */}
         <HowWeWork />
-
-        {/* Pricing Table + Calculator */}
         <PricingTable />
-
-        {/* Testimonials */}
         <Testimonials />
-
-        {/* FAQ */}
         <FAQ />
 
-        {/* CTA */}
         <section className="bg-surface-low py-20">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <div className="relative overflow-hidden rounded-3xl bg-gradient-primary p-12 text-center sm:p-16 shadow-elegant">

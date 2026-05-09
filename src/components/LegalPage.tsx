@@ -1,3 +1,4 @@
+// LegalPage.tsx
 import { Link } from "@tanstack/react-router";
 
 export type LegalSection = { title: string; paragraphs: string[] };
@@ -26,7 +27,7 @@ export function LegalPage({
     <>
       <section className="bg-surface border-b border-border/40">
         <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">{eyebrow}</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">{eyebrow}</span>
           <h1 className="mt-4 max-w-3xl font-display text-5xl font-extrabold text-primary sm:text-6xl">{title}</h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{description}</p>
           <p className="mt-4 text-sm font-medium text-foreground/60">{updated}</p>
@@ -46,7 +47,7 @@ export function LegalPage({
           </div>
           <aside className="space-y-6">
             <div className="rounded-2xl bg-surface-lowest p-6 shadow-soft">
-              <h2 className="text-xs font-bold uppercase tracking-widest text-gold-deep">{relatedPagesLabel}</h2>
+              <h2 className="text-xs font-bold uppercase tracking-widest text-accent">{relatedPagesLabel}</h2>
               <div className="mt-4 flex flex-col gap-3">
                 {siblings.map((link) => (
                   <Link key={link.to} to={link.to} className="rounded-lg border border-border/60 bg-surface px-4 py-3 text-sm font-medium text-primary transition-colors hover:bg-surface-low">

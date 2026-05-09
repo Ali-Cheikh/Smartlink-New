@@ -1,3 +1,4 @@
+// HowWeWorkVertical.tsx
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FileText, FileCheck, CreditCard, Users, Eye, CheckCircle2 } from "lucide-react";
@@ -39,7 +40,6 @@ export function HowWeWorkVertical() {
           }
         });
 
-        // Update line height based on how many steps are visible
         const visibleCount = visibleSteps.filter((v) => v).length;
         const totalSteps = HOW_WE_WORK_STEPS.length;
         if (line) {
@@ -58,9 +58,8 @@ export function HowWeWorkVertical() {
   return (
     <section ref={sectionRef} className="bg-surface-low py-16 lg:py-24 overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        {/* Header */}
         <div className="mx-auto max-w-2xl text-center mb-16">
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
             {t("services.howWeWork.eyebrow")}
           </span>
           <h2 className="mt-3 font-display text-3xl font-extrabold text-primary sm:text-4xl">
@@ -69,7 +68,6 @@ export function HowWeWorkVertical() {
         </div>
 
         <div className="relative">
-          {/* Vertical line: Mobile (left), Desktop (centered) - animated height */}
           <div
             className="vertical-line absolute top-0 w-0.5 bg-gradient-gold transition-all duration-700 ease-out left-[27px] lg:left-1/2 lg:-translate-x-1/2"
             style={{ height: `${lineHeight}%` }}
@@ -91,19 +89,16 @@ export function HowWeWorkVertical() {
                   }}
                 >
                   <div className="grid grid-cols-[56px_1fr] lg:grid-cols-[1fr_56px_1fr] items-center gap-6 lg:gap-10">
-                    {/* Left Slot (Desktop Only) */}
                     <div className={`hidden lg:block ${isEven ? "text-end" : "order-3 text-start"}`}>
                       <h3 className="font-display text-xl font-bold text-primary">
                         {t(`services.howWeWork.steps.${step.key}.title`)}
                       </h3>
                     </div>
 
-                    {/* Middle Slot (Icon) */}
-                    <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-lg border border-gold-deep/10 lg:order-2">
-                      <StepIcon className="h-6 w-6 text-gold-deep" />
+                    <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-lg border border-accent/10 lg:order-2">
+                      <StepIcon className="h-6 w-6 text-accent" />
                     </div>
 
-                    {/* Right Slot (Description + mobile title) */}
                     <div className={`${isEven ? "lg:order-3 text-start" : "lg:order-1 lg:text-end"}`}>
                       <div className="lg:hidden">
                         <h3 className="font-display text-lg font-bold text-primary">
@@ -115,7 +110,6 @@ export function HowWeWorkVertical() {
                       </p>
                     </div>
                   </div>
-                  {/* Spacer for desktop */}
                   <div className="hidden lg:block h-16" />
                 </div>
               );

@@ -1,3 +1,4 @@
+// FAQ.tsx
 import { useTranslation } from "react-i18next";
 import { ChevronDown } from "lucide-react";
 
@@ -12,7 +13,7 @@ export function FAQ() {
     <section className="bg-surface py-20 lg:py-28">
       <div className="mx-auto max-w-4xl px-6 lg:px-10">
         <div className="max-w-2xl">
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
             {t("faq.eyebrow")}
           </span>
           <h2 className="mt-4 font-display text-4xl font-extrabold text-primary sm:text-5xl">
@@ -35,7 +36,7 @@ export function FAQ() {
                 className={`
                   flex cursor-pointer items-center justify-between px-6 py-5 lg:px-8 lg:py-6
                   font-display text-base font-bold text-primary transition-colors
-                  hover:text-gold-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep/50
+                  hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50
                   [&::-webkit-details-marker]:hidden
                 `}
               >
@@ -43,7 +44,7 @@ export function FAQ() {
                 <ChevronDown
                   size={20}
                   className={`
-                    text-gold-deep transition-transform duration-300
+                    text-accent transition-transform duration-300
                     group-open:rotate-180
                     ${isRTL ? "rtl-flip" : ""}
                   `}

@@ -1,3 +1,4 @@
+// Navbar.tsx
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -22,7 +23,7 @@ export function Navbar() {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-primary text-white font-bold">
             S
           </div>
-          <span className="font-display text-xl font-extrabold text-primary">Smartlink</span>
+          <span className="font-display text-xl font-extrabold text-primary">{t("logo.name")}</span>
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">

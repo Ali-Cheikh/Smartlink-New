@@ -1,3 +1,4 @@
+// about.tsx
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { HowWeWork } from "@/components/HowWeWork";
@@ -60,19 +61,18 @@ function AboutPage() {
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === "ar";
 
-  const heroImage = "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80"; // team collaboration
+  const heroImage = "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80";
 
   return (
     <>
-      <ClickSpark sparkColor="#B832B8" sparkSize={17} sparkRadius={20} sparkCount={8} duration={400}>
-        {/* Hero with full-width background image overlay */}
+      <ClickSpark sparkColor="#D25A38" sparkSize={17} sparkRadius={20} sparkCount={8} duration={400}>
         <section className="relative flex items-center min-h-[60vh] lg:min-h-[70vh] overflow-hidden">
           <div className="absolute inset-0 z-0">
             <img src={heroImage} alt="" className="h-full w-full object-cover" loading="lazy" />
             <div className="absolute inset-0 bg-linear-to-r from-black/70 to-black/30" />
           </div>
           <div className="relative z-10 mx-auto max-w-7xl px-6 py-24 lg:px-10 text-white">
-            <span className="text-sm font-semibold uppercase tracking-[0.22em] text-gold-deep">{t("about.title")}</span>
+            <span className="text-sm font-semibold uppercase tracking-[0.22em] text-accent">{t("about.title")}</span>
             <h1 className="mt-4 font-display text-5xl font-extrabold sm:text-6xl text-white lg:text-7xl">{t("about.subtitle")}</h1>
             <p className="mt-6 max-w-2xl text-lg text-white/80">{t("about.heroDescription")}</p>
             <div className="mt-8 flex flex-wrap gap-4">
@@ -86,7 +86,6 @@ function AboutPage() {
           </div>
         </section>
 
-        {/* Stats counters */}
         <section className="bg-surface-low py-12">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
@@ -96,7 +95,7 @@ function AboutPage() {
                 { value: "99.8%", label: t("about.statAccuracy"), icon: Target },
               ].map((stat, idx) => (
                 <div key={idx} className="group rounded-3xl bg-surface-lowest p-8 text-center shadow-soft transition-all hover:-translate-y-1 hover:shadow-elegant">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-deep/10 text-gold-deep">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/10 text-accent">
                     <stat.icon size={28} />
                   </div>
                   <p className="mt-6 font-display text-4xl font-bold text-primary">
@@ -109,7 +108,6 @@ function AboutPage() {
           </div>
         </section>
 
-        {/* Mission & Approach side-by-side */}
         <section className="bg-surface py-16 lg:py-24">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <div className="grid gap-8 lg:grid-cols-2">
@@ -125,7 +123,6 @@ function AboutPage() {
           </div>
         </section>
 
-        {/* Values */}
         <section className="bg-surface-low py-12 lg:py-16">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <div className="grid gap-6 sm:grid-cols-3">
@@ -135,7 +132,7 @@ function AboutPage() {
                 { icon: Zap, title: t("about.valueSpeed"), text: t("about.valueSpeedText") },
               ].map((val, idx) => (
                 <div key={idx} className="group rounded-3xl bg-surface-lowest p-6 shadow-soft transition-all hover:-translate-y-1 hover:shadow-elegant">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-deep/10 text-gold-deep">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent">
                     <val.icon size={24} />
                   </div>
                   <h3 className="mt-5 text-lg font-bold text-primary">{val.title}</h3>
@@ -146,7 +143,6 @@ function AboutPage() {
           </div>
         </section>
 
-        {/* Certifications & Sidebar */}
         <section className="bg-surface py-16 lg:py-24">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <div className="grid gap-10 lg:grid-cols-3">
@@ -156,7 +152,7 @@ function AboutPage() {
                   <ul className="mt-6 space-y-4">
                     {[t("about.cred1"), t("about.cred2"), t("about.cred3")].map((cred, i) => (
                       <li key={i} className="flex items-center gap-3 text-foreground/80">
-                        <CheckCircle2 className="h-5 w-5 text-gold-deep shrink-0" />
+                        <CheckCircle2 className="h-5 w-5 text-accent shrink-0" />
                         {cred}
                       </li>
                     ))}
@@ -167,11 +163,11 @@ function AboutPage() {
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-gold text-gold-foreground">
                   <ShieldCheck size={28} />
                 </div>
-                <h3 className="mt-6 font-display text-xl font-bold">Our Office</h3>
+                <h3 className="mt-6 font-display text-xl font-bold">{t("about.ourOffice")}</h3>
                 <p className="mt-3 text-sm text-primary-foreground/80">{t("about.portraitCaption")}</p>
                 <img
                   src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&fit=crop"
-                  alt="Smartlink team"
+                  alt={t("about.teamImageAlt")}
                   className="mt-6 w-full rounded-2xl object-cover border-2 border-white/20"
                 />
               </aside>
@@ -183,7 +179,6 @@ function AboutPage() {
         <Testimonials />
         <FAQ />
 
-        {/* CTA */}
         <section className="bg-surface-low py-20">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <div className="relative overflow-hidden rounded-3xl bg-gradient-primary p-12 text-center sm:p-16 shadow-elegant">

@@ -1,3 +1,4 @@
+// HowWeWork.tsx
 import { useTranslation } from "react-i18next";
 import { FileText, Search, PenTool, ShieldCheck } from "lucide-react";
 
@@ -15,19 +16,16 @@ export function HowWeWork() {
     <section className="bg-surface py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">{t("how.eyebrow")}</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">{t("how.eyebrow")}</span>
           <h2 className="mt-4 font-display text-4xl font-extrabold text-primary sm:text-5xl">{t("how.title")}</h2>
         </div>
 
         <div className="mt-16 relative">
-          {/* Connecting line */}
-          <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-transparent via-gold-deep to-transparent" />
-
+          <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-transparent via-accent to-transparent" />
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(({ key, Icon, num }) => (
               <div key={key} className="relative flex flex-col items-center text-center">
-                {/* Step circle */}
-                <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-gold-deep/10 text-gold-deep text-xl font-bold shadow-soft ring-4 ring-white">
+                <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-accent/10 text-accent text-xl font-bold shadow-soft ring-4 ring-white">
                   {num}
                 </div>
                 <div className="mt-6">

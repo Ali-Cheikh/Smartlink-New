@@ -1,3 +1,4 @@
+// DirectionProvider.tsx (unchanged, only for reference)
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { normalizeLanguage, RTL_LANGS } from "@/i18n/languages";

@@ -1,3 +1,4 @@
+// PricingTable.tsx
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowRight } from "lucide-react";
@@ -15,12 +16,11 @@ export function PricingTable() {
     <section className="bg-surface-low py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="max-w-3xl">
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">{t("pricing.eyebrow")}</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">{t("pricing.eyebrow")}</span>
           <h2 className="mt-4 font-display text-4xl font-extrabold text-primary sm:text-5xl">{t("pricing.title")}</h2>
           <p className="mt-4 text-base text-muted-foreground">{t("pricing.subtitle")}</p>
         </div>
 
-        {/* Desktop table */}
         <div className="mt-12 hidden overflow-hidden rounded-2xl bg-surface-lowest shadow-elegant md:block">
           <table className="w-full text-start text-sm">
             <thead className="bg-gradient-primary text-primary-foreground">
@@ -48,7 +48,6 @@ export function PricingTable() {
           </table>
         </div>
 
-        {/* Mobile cards */}
         <div className="mt-10 grid gap-4 md:hidden">
           {ROW_KEYS.map((k) => (
             <article key={k} className="rounded-2xl bg-surface-lowest p-6 shadow-soft">
@@ -58,7 +57,7 @@ export function PricingTable() {
                   {t(`pricing.rows.${k}.range`)}
                 </span>
               </div>
-              <p className="mt-2 text-xs uppercase tracking-wider text-gold-deep">{t(`pricing.rows.${k}.unit`)}</p>
+              <p className="mt-2 text-xs uppercase tracking-wider text-accent">{t(`pricing.rows.${k}.unit`)}</p>
               <p className="mt-3 text-sm text-muted-foreground">{t(`pricing.rows.${k}.notes`)}</p>
             </article>
           ))}

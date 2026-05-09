@@ -1,3 +1,4 @@
+// ServicesGrid.tsx
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
@@ -61,7 +62,7 @@ export function ServicesGrid({ items }: { items: { key: string; Icon: any; title
               </div>
               <h3 className="mt-6 font-display text-xl font-bold text-primary">{title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-              <Link to="/quote" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold-deep hover:text-primary">
+              <Link to="/quote" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent">
                 {t("nav.quote")} <ArrowRight size={16} />
               </Link>
             </article>

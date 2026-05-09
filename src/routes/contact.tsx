@@ -1,3 +1,4 @@
+// contact.tsx
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useState, useRef } from "react";
@@ -77,7 +78,7 @@ function ContactPage() {
   return (
     <>
       <ClickSpark
-        sparkColor="#b55126"
+        sparkColor="#D25A38"
         sparkSize={17}
         sparkRadius={20}
         sparkCount={8}
@@ -85,7 +86,7 @@ function ContactPage() {
       >
         <section className="bg-surface py-16 lg:py-24">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
               {t("contact.title")}
             </span>
             <h1 className="mt-4 max-w-3xl font-display text-5xl font-extrabold text-primary sm:text-6xl">
@@ -108,7 +109,7 @@ function ContactPage() {
               <div className="rounded-2xl bg-surface-lowest p-1 shadow-soft overflow-hidden space-y-3">
                 <div className="rounded-xl overflow-hidden">
                   <iframe
-                    title="Office location map"
+                    title={t("contact.mapTitle")}
                     className="h-64 w-full"
                     frameBorder="0"
                     style={{ border: 0 }}
@@ -122,7 +123,7 @@ function ContactPage() {
                     className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-elegant"
                   >
                     <Navigation size={16} />
-                    Get Directions
+                    {t("footer.get_directions")}
                   </button>
                 </div>
               </div>
@@ -131,8 +132,8 @@ function ContactPage() {
             <div className="rounded-2xl bg-surface-lowest p-6 shadow-elegant sm:p-8">
               {status === "success" ? (
                 <div className="flex flex-col items-center justify-center space-y-4 py-8 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold-deep/10">
-                    <CheckCircle2 className="h-6 w-6 text-gold-deep" />
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent/10">
+                    <CheckCircle2 className="h-6 w-6 text-accent" />
                   </div>
                   <h3 className="font-display text-xl font-bold text-primary">
                     {t("contact.successTitle")}
@@ -156,7 +157,7 @@ function ContactPage() {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full rounded-xl bg-surface-low px-4 py-3 outline-none transition focus:bg-white focus:ring-2 focus:ring-gold-deep/50"
+                      className="w-full rounded-xl bg-surface-low px-4 py-3 outline-none transition focus:bg-white focus:ring-2 focus:ring-accent/50"
                       placeholder={t("contact.namePlaceholder")}
                     />
                   </Field>
@@ -167,7 +168,7 @@ function ContactPage() {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full rounded-xl bg-surface-low px-4 py-3 outline-none transition focus:bg-white focus:ring-2 focus:ring-gold-deep/50"
+                      className="w-full rounded-xl bg-surface-low px-4 py-3 outline-none transition focus:bg-white focus:ring-2 focus:ring-accent/50"
                       placeholder={t("contact.emailPlaceholder")}
                     />
                   </Field>
@@ -178,7 +179,7 @@ function ContactPage() {
                       value={formData.message}
                       onChange={handleChange}
                       required
-                      className="w-full rounded-xl bg-surface-low px-4 py-3 outline-none transition focus:bg-white focus:ring-2 focus:ring-gold-deep/50 resize-none"
+                      className="w-full rounded-xl bg-surface-low px-4 py-3 outline-none transition focus:bg-white focus:ring-2 focus:ring-accent/50 resize-none"
                       placeholder={t("contact.messagePlaceholder")}
                     />
                   </Field>

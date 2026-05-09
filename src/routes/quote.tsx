@@ -1,3 +1,4 @@
+// quote.tsx (updated with translation keys for hardcoded strings)
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
@@ -57,18 +58,18 @@ function QuotePage() {
       if (isScanned && words > 0) {
         setCountError(null);
       } else if (isScanned && words === 0) {
-        setCountError("Scanned document – text could not be extracted automatically. Please describe the content in the message below.");
+        setCountError(t("quote.errorScanned"));
       } else if (isImageFile(f) && words === 0) {
-        setCountError("Images don't contain extractable text. Please describe your needs in the message below.");
+        setCountError(t("quote.errorImageNoText"));
       } else if (words === 0 && !isImageFile(f)) {
-        setCountError("No text could be extracted from this file. It may be scanned or image‑based. Please describe the content below.");
+        setCountError(t("quote.errorNoText"));
       }
     } catch (err) {
       console.error(err);
       if (isImageFile(f)) {
-        setCountError("Could not process this image. Please describe your needs manually.");
+        setCountError(t("quote.errorImageProcess"));
       } else {
-        setCountError("Could not read the file. Please try another format or describe your needs manually.");
+        setCountError(t("quote.errorReadFile"));
       }
       setWordCount(null);
     } finally {
@@ -124,7 +125,7 @@ function QuotePage() {
     <>
       <section className="bg-surface py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
             {t("nav.quote")}
           </span>
           <h1 className="mt-4 max-w-3xl font-display text-5xl font-extrabold text-primary sm:text-6xl">
@@ -151,14 +152,14 @@ function QuotePage() {
 
             {submitted ? (
               <div className="mt-6 flex items-start gap-3 rounded-xl bg-surface-low p-5">
-                <CheckCircle2 className="mt-0.5 shrink-0 text-gold-deep" size={22} />
+                <CheckCircle2 className="mt-0.5 shrink-0 text-accent" size={22} />
                 <div>
                   <div className="font-semibold text-primary">
                     {t("quote.upload.success")}
                   </div>
                   <Link
                     to="/"
-                    className="mt-2 inline-block text-sm font-medium text-gold-deep hover:underline"
+                    className="mt-2 inline-block text-sm font-medium text-accent hover:underline"
                   >
                     ← {t("nav.home")}
                   </Link>
@@ -189,7 +190,7 @@ function QuotePage() {
                 {counting && (
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-primary/30 border-t-primary"></span>
-                    Counting words…
+                    {t("quote.countingWords")}
                   </div>
                 )}
                 
@@ -202,11 +203,11 @@ function QuotePage() {
                 {wordCount !== null && !counting && !countError && (
                   <div className="rounded-lg bg-green-50 p-3 text-sm border border-green-200">
                     <span className="text-green-800">
-                      Word count: <span className="font-semibold">{wordCount.toLocaleString()}</span>
+                      {t("quote.wordCountPrefix")}{wordCount.toLocaleString()}
                     </span>
                     {wordCount === 0 && (
                       <span className="ml-2 text-amber-700">
-                        (no text extracted – may be scanned/image‑based)
+                        {t("quote.noTextExtracted")}
                       </span>
                     )}
                   </div>
@@ -218,7 +219,7 @@ function QuotePage() {
                   name="message" 
                   label={t("quote.upload.message")} 
                   rows={4}
-                  placeholder={file && isImageFile(file) ? "Please describe the image content, language pair, and any special requirements…" : t("quote.upload.message")}
+                  placeholder={file && isImageFile(file) ? t("quote.imagePlaceholder") : t("quote.upload.message")}
                 />
 
                 <button

@@ -1,3 +1,4 @@
+// services.tsx
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { HowWeWorkVertical } from "@/components/HowWeWorkVertical";
@@ -42,11 +43,10 @@ const SERVICE_ICONS = {
   interpreting: Mic,
 } as const;
 
-
 function ServicesPage() {
   const { t } = useTranslation();
   const [industryFilter, setIndustryFilter] = useState<string>("all");
-  // Service items for bento grid
+
   const serviceBentoItems = Object.entries(SERVICE_ICONS).map(([key, Icon]) => ({
     key,
     Icon,
@@ -54,7 +54,6 @@ function ServicesPage() {
     desc: t(`services.${key}.desc`),
   }));
 
-  // Industry items
   const allIndustries = [
     { key: "legal", Icon: Gavel, title: t("home.explore.industries.legal.title"), desc: t("home.explore.industries.legal.desc") },
     { key: "financial", Icon: Banknote, title: t("home.explore.industries.financial.title"), desc: t("home.explore.industries.financial.desc") },
@@ -74,14 +73,13 @@ function ServicesPage() {
 
   return (
     <>
-      <ClickSpark sparkColor="#B832B8" sparkSize={17} sparkRadius={20} sparkCount={8} duration={400}>
-        {/* Hero with icon grid right */}
+      <ClickSpark sparkColor="#D25A38" sparkSize={17} sparkRadius={20} sparkCount={8} duration={400}>
         <section className="relative overflow-hidden bg-surface py-16 lg:py-24">
           <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-gradient-gold/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-gradient-primary/10 blur-3xl" />
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-2 lg:gap-16 lg:px-10">
             <div className="text-center lg:text-left">
-              <span className="text-sm font-semibold uppercase tracking-[0.22em] text-gold-deep">{t("services.title")}</span>
+              <span className="text-sm font-semibold uppercase tracking-[0.22em] text-accent">{t("services.title")}</span>
               <h1 className="mt-4 font-display text-5xl font-extrabold text-primary sm:text-6xl">{t("services.subtitle")}</h1>
               <p className="mt-6 max-w-xl text-lg text-muted-foreground">{t("services.message")}</p>
               <div className="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
@@ -93,11 +91,10 @@ function ServicesPage() {
                 </Link>
               </div>
             </div>
-            {/* Service icon grid on the right */}
             <div className="grid grid-cols-3 gap-4 lg:gap-6">
               {serviceBentoItems.slice(0, 6).map((item) => (
                 <div key={item.key} className="flex flex-col items-center justify-center rounded-2xl bg-surface-lowest p-5 shadow-soft transition-all hover:-translate-y-1 hover:shadow-elegant">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-deep/10 text-gold-deep">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/10 text-accent">
                     <item.Icon size={28} />
                   </div>
                   <p className="mt-3 text-xs font-semibold text-primary text-center">{item.title}</p>
@@ -110,13 +107,11 @@ function ServicesPage() {
           </div>
         </section>
 
-        {/* Service types bento grid */}
         <section className="bg-surface-low py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <h2 className="font-display text-3xl font-bold text-primary text-center">{t("home.explore.servicesTitle")}</h2>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {serviceBentoItems.map((item, idx) => {
-                // Make first item span 2 cols on lg screens for visual interest
                 const isLarge = idx === 0 || idx === 5;
                 return (
                   <div
@@ -125,13 +120,13 @@ function ServicesPage() {
                       isLarge ? "lg:col-span-2" : ""
                     }`}
                   >
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-deep/10 text-gold-deep">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/10 text-accent">
                       <item.Icon size={28} strokeWidth={2} />
                     </div>
                     <h3 className="mt-6 text-xl font-bold text-primary">{item.title}</h3>
                     <p className="mt-2 text-sm text-muted-foreground">{item.desc}</p>
-                    <Link to="/quote" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold-deep hover:text-primary">
-                      Learn more <ArrowRight size={14} />
+                    <Link to="/quote" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent">
+                      {t("common.learnMore")} <ArrowRight size={14} />
                     </Link>
                   </div>
                 );
@@ -140,17 +135,15 @@ function ServicesPage() {
           </div>
         </section>
 
-        {/* Industries filter + grid */}
         <section className="bg-surface py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <h2 className="font-display text-3xl font-bold text-primary text-center">{t("home.explore.industriesTitle")}</h2>
-            {/* Filter pills */}
             <div className="mt-8 flex flex-wrap justify-center gap-2">
               <button
                 onClick={() => setIndustryFilter("all")}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${industryFilter === "all" ? "bg-gradient-primary text-primary-foreground" : "bg-surface-lowest text-muted-foreground hover:text-primary"}`}
               >
-                All
+                {t("common.all")}
               </button>
               {allIndustries.map((ind) => (
                 <button
@@ -165,14 +158,14 @@ function ServicesPage() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredIndustries.map((item) => (
                 <div key={item.key} className="group flex items-start gap-3 rounded-2xl bg-surface-lowest p-4 shadow-soft transition-all hover:-translate-y-1 hover:shadow-elegant">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold-deep/10 text-gold-deep">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
                     <item.Icon size={20} />
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-primary">{item.title}</h4>
                     <p className="mt-1 text-xs text-muted-foreground">{item.desc}</p>
-                    <Link to="/quote" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-gold-deep hover:text-primary">
-                      Quote <ArrowRight size={12} />
+                    <Link to="/quote" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-accent">
+                      {t("common.quoteShort")} <ArrowRight size={12} />
                     </Link>
                   </div>
                 </div>
@@ -181,10 +174,8 @@ function ServicesPage() {
           </div>
         </section>
 
-        {/* How We Work Vertical Timeline */}
         <HowWeWorkVertical />
 
-        {/* CTA */}
         <section className="bg-surface-low pb-20 pt-6 lg:py-12">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <div className="relative overflow-hidden rounded-3xl bg-gradient-primary p-10 text-center sm:p-16 shadow-elegant">
