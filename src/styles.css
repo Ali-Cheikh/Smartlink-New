@@ -32,101 +32,106 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
 
-  --color-sl-magenta: #B832B8;
-  --color-sl-magenta-deep: #7A1A7A;
-  --color-sl-magenta-light: #D966D9;
-  --color-sl-yellow: #FFE01B;
-  --color-sl-yellow-deep: #B29B00;
-  --color-sl-yellow-light: #FFF176;
-  --color-sl-blue: #00B8FF;
-  --color-sl-blue-deep: #0077A8;
-  --color-sl-blue-light: #66D4FF;
-  --color-sl-red: #E63946;
-  --color-sl-red-deep: #A01F2A;
-  --color-sl-red-light: #F07078;
+  /* Brand colours remapped */
+  --color-sl-magenta: #D25A38;         /* Terracotta primary */
+  --color-sl-magenta-deep: #B8452A;    /* Darker terracotta */
+  --color-sl-magenta-light: #E68A6D;   /* Light terracotta */
+
+  --color-sl-yellow: #F4C542;          /* Golden Yellow accent */
+  --color-sl-yellow-deep: #4A2E4B;     /* Deep Plum (used as accent text) */
+  --color-sl-yellow-light: #F9E076;    /* Lighter golden */
+
+  --color-sl-blue: #4A2E4B;            /* Deep Plum (secondary) */
+  --color-sl-blue-deep: #2E1C2F;       /* Darker plum */
+  --color-sl-blue-light: #7B6B7D;      /* Lighter plum */
+
+  --color-sl-red: #D25A38;             /* Terracotta (same as primary) */
+  --color-sl-red-deep: #B8452A;
+  --color-sl-red-light: #E68A6D;
+
   --color-white: #FFFFFF;
-  --color-black: #000000;
+  --color-black: #1A1A1A;
   --color-black-soft: #1A1A1A;
   --color-black-muted: #333333;
 
-  --color-gold: var(--sl-yellow);
-  --color-gold-foreground: #000000;
-  --color-gold-deep: #B29B00;
+  --color-gold: var(--color-sl-yellow);
+  --color-gold-foreground: #1A1A1A;
+  --color-gold-deep: var(--color-sl-yellow-deep);  /* now Deep Plum */
   --color-ivory: var(--ivory);
 
-  --color-destructive: #E63946;
+  --color-destructive: #D25A38;
   --color-destructive-foreground: #FFFFFF;
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-display: Aptos, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sans: Aptos, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --shadow-elegant: 0 20px 60px -25px color-mix(in oklab, #7A1A7A 40%, transparent);
-  --shadow-soft: 0 8px 30px -12px color-mix(in oklab, #0077A8 20%, transparent);
+  --shadow-elegant: 0 20px 60px -25px color-mix(in oklab, #4A2E4B 40%, transparent);
+  --shadow-soft: 0 8px 30px -12px color-mix(in oklab, #2E1C2F 20%, transparent);
 }
 
 :root {
   --radius: 0.75rem;
-  --ivory: #FFFFFF;
-  --background: #FFFFFF;
-  --surface: #FFFFFF;
-  --surface-low: #F5F5F5;
-  --surface-lowest: #FFFFFF;
-  --foreground: #000000;
+  --ivory: #FDFBF7;                    /* Warm Cream background */
+  --background: #FDFBF7;
+  --surface: #FDFBF7;
+  --surface-low: #F5F0E8;              /* Slightly darker cream */
+  --surface-lowest: #FFFFFF;            /* White cards */
+  --foreground: #1A1A1A;               /* Near black for text */
   --card: #FFFFFF;
-  --card-foreground: #000000;
+  --card-foreground: #1A1A1A;
   --popover: #FFFFFF;
-  --popover-foreground: #000000;
+  --popover-foreground: #1A1A1A;
 
-  --primary: #B832B8;
+  --primary: #D25A38;                  /* Terracotta */
   --primary-foreground: #FFFFFF;
-  --primary-container: #7A1A7A;
+  --primary-container: #B8452A;
 
-  --secondary: #00B8FF;
-  --secondary-foreground: #000000;
+  --secondary: #4A2E4B;                /* Deep Plum */
+  --secondary-foreground: #FFFFFF;
 
-  --accent: #FFE01B;
-  --accent-foreground: #000000;
+  --accent: #F4C542;                   /* Golden Yellow */
+  --accent-foreground: #1A1A1A;
 
-  --muted: #EBEBEB;
-  --muted-foreground: #333333;
+  --muted: #F5F0E8;
+  --muted-foreground: #4A2E4B;
 
-  --border: #D9D9D9;
-  --input: #F5F5F5;
-  --ring: #B832B8;
+  --border: #D9D0C1;
+  --input: #F5F0E8;
+  --ring: #D25A38;
 
-  --gradient-primary: linear-gradient(135deg, #B832B8, #7A1A7A);
-  --gradient-blue: linear-gradient(135deg, #00B8FF, #0077A8);
-  --gradient-yellow: linear-gradient(135deg, #FFE01B, #B29B00);
-  --gradient-gold: linear-gradient(135deg, #FFE01B, #B29B00);
-  --gradient-red: linear-gradient(135deg, #E63946, #A01F2A);
-  --glass-bg: color-mix(in srgb, #FFFFFF 78%, transparent);
+  --gradient-primary: linear-gradient(135deg, #D25A38, #B8452A);
+  --gradient-blue: linear-gradient(135deg, #4A2E4B, #2E1C2F);    /* renamed to plum gradient */
+  --gradient-yellow: linear-gradient(135deg, #F4C542, #F0A500);
+  --gradient-gold: linear-gradient(135deg, #F4C542, #F0A500);
+  --gradient-red: linear-gradient(135deg, #D25A38, #B8452A);      /* same as primary */
+  --glass-bg: color-mix(in srgb, #FDFBF7 78%, transparent);
 }
 
 .dark {
-  --background: #000000;
-  --surface: #000000;
-  --surface-low: #1A1A1A;
+  --background: #1E1E1E;
+  --surface: #1E1E1E;
+  --surface-low: #2A2A2A;
   --surface-lowest: #333333;
-  --foreground: #FFFFFF;
-  --card: #1A1A1A;
-  --card-foreground: #FFFFFF;
-  --popover: #1A1A1A;
-  --popover-foreground: #FFFFFF;
-  --primary: #00B8FF;
-  --primary-foreground: #000000;
-  --primary-container: #0077A8;
-  --secondary: #B832B8;
+  --foreground: #FDFBF7;
+  --card: #2A2A2A;
+  --card-foreground: #FDFBF7;
+  --popover: #2A2A2A;
+  --popover-foreground: #FDFBF7;
+  --primary: #E68A6D;
+  --primary-foreground: #1A1A1A;
+  --primary-container: #D25A38;
+  --secondary: #7B6B7D;
   --secondary-foreground: #FFFFFF;
   --muted: #333333;
-  --muted-foreground: #EBEBEB;
-  --border: #333333;
-  --input: #1A1A1A;
-  --ring: #00B8FF;
-  --gradient-primary: linear-gradient(135deg, #00B8FF, #B832B8);
-  --glass-bg: color-mix(in srgb, #000000 70%, transparent);
+  --muted-foreground: #FDFBF7;
+  --border: #444444;
+  --input: #2A2A2A;
+  --ring: #E68A6D;
+  --gradient-primary: linear-gradient(135deg, #E68A6D, #D25A38);
+  --glass-bg: color-mix(in srgb, #1E1E1E 70%, transparent);
 }
 
 @layer base {
@@ -142,10 +147,10 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
-    color: #ffffff;
+    color: var(--color-foreground);
   }
   [dir="rtl"] {
-    font-family: "Noto Sans Arabic", Aptos, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Noto Sans Arabic", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 }
 
@@ -162,25 +167,26 @@
   .shadow-elegant       { box-shadow: var(--shadow-elegant); }
   .shadow-soft          { box-shadow: var(--shadow-soft); }
 
-  .bg-sl-magenta        { background-color: #B832B8; }
-  .bg-sl-magenta-deep   { background-color: #7A1A7A; }
-  .bg-sl-magenta-light  { background-color: #D966D9; }
-  .text-sl-magenta      { color: #B832B8; }
-  .bg-sl-yellow         { background-color: #FFE01B; }
-  .bg-sl-yellow-deep    { background-color: #B29B00; }
-  .bg-sl-yellow-light   { background-color: #FFF176; }
-  .text-yellow-deep      { color: #FFE01B; }
-  .bg-sl-blue           { background-color: #00B8FF; }
-  .bg-sl-blue-deep      { background-color: #0077A8; }
-  .bg-sl-blue-light     { background-color: #66D4FF; }
-  .text-sl-blue         { color: #00B8FF; }
-  .bg-sl-red            { background-color: #E63946; }
-  .bg-sl-red-deep       { background-color: #A01F2A; }
-  .bg-sl-red-light      { background-color: #F07078; }
-  .text-sl-red          { color: #E63946; }
-  .bg-sl-black          { background-color: #000000; }
+  /* Updated colour utility classes */
+  .bg-sl-magenta        { background-color: #D25A38; }
+  .bg-sl-magenta-deep   { background-color: #B8452A; }
+  .bg-sl-magenta-light  { background-color: #E68A6D; }
+  .text-sl-magenta      { color: #D25A38; }
+  .bg-sl-yellow         { background-color: #F4C542; }
+  .bg-sl-yellow-deep    { background-color: #4A2E4B; }
+  .bg-sl-yellow-light   { background-color: #F9E076; }
+  .text-yellow-deep     { color: #F4C542; }
+  .bg-sl-blue           { background-color: #4A2E4B; }
+  .bg-sl-blue-deep      { background-color: #2E1C2F; }
+  .bg-sl-blue-light     { background-color: #7B6B7D; }
+  .text-sl-blue         { color: #4A2E4B; }
+  .bg-sl-red            { background-color: #D25A38; }
+  .bg-sl-red-deep       { background-color: #B8452A; }
+  .bg-sl-red-light      { background-color: #E68A6D; }
+  .text-sl-red          { color: #D25A38; }
+  .bg-sl-black          { background-color: #1A1A1A; }
   .bg-sl-white          { background-color: #FFFFFF; }
-  .text-sl-black        { color: #000000; }
+  .text-sl-black        { color: #1A1A1A; }
   .text-sl-white        { color: #FFFFFF; }
 
   .rtl-flip { direction: ltr !important; }
