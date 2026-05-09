@@ -142,7 +142,7 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
-    color: #000000;
+    color: #ffffff;
   }
   [dir="rtl"] {
     font-family: "Noto Sans Arabic", Aptos, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -169,7 +169,7 @@
   .bg-sl-yellow         { background-color: #FFE01B; }
   .bg-sl-yellow-deep    { background-color: #B29B00; }
   .bg-sl-yellow-light   { background-color: #FFF176; }
-  .text-sl-yellow       { color: #FFE01B; }
+  .text-yellow-deep      { color: #FFE01B; }
   .bg-sl-blue           { background-color: #00B8FF; }
   .bg-sl-blue-deep      { background-color: #0077A8; }
   .bg-sl-blue-light     { background-color: #66D4FF; }

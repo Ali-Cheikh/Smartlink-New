@@ -69,11 +69,11 @@ function AboutPage() {
         <section className="relative flex items-center min-h-[60vh] lg:min-h-[70vh] overflow-hidden">
           <div className="absolute inset-0 z-0">
             <img src={heroImage} alt="" className="h-full w-full object-cover" loading="lazy" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30" />
+            <div className="absolute inset-0 bg-linear-to-r from-black/70 to-black/30" />
           </div>
           <div className="relative z-10 mx-auto max-w-7xl px-6 py-24 lg:px-10 text-white">
             <span className="text-sm font-semibold uppercase tracking-[0.22em] text-gold-deep">{t("about.title")}</span>
-            <h1 className="mt-4 font-display text-5xl font-extrabold sm:text-6xl lg:text-7xl">{t("about.subtitle")}</h1>
+            <h1 className="mt-4 font-display text-5xl font-extrabold sm:text-6xl text-white lg:text-7xl">{t("about.subtitle")}</h1>
             <p className="mt-6 max-w-2xl text-lg text-white/80">{t("about.heroDescription")}</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/quote" className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-8 py-3.5 text-base font-semibold text-white shadow-elegant transition-all hover:scale-105">

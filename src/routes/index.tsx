@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { QuoteCalculator } from "@/components/QuoteCalculator";
 import { PricingTable } from "@/components/PricingTable";
 import { HowWeWork } from "@/components/HowWeWork";
 import { Testimonials } from "@/components/Testimonials";
