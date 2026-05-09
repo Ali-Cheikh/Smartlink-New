@@ -1,4 +1,11 @@
 export const en = {
+  // Generic shared strings
+  common: {
+    all: "All",
+    learnMore: "Learn more",
+    quoteShort: "Quote",
+  },
+
   nav: {
     home: "Home",
     services: "Services",
@@ -103,22 +110,17 @@ export const en = {
     title: "Our Services",
     subtitle: "B2B Translation & Localization",
     message: "Certified language services for legal, financial, medical, and technical industries.",
-
-    // Existing keys from old structure – kept for backward compatibility
     certified: { title: "Sworn / Certified", desc: "Court‑admissible, apostille‑ready." },
     business: { title: "Corporate & Financial", desc: "Reports, contracts, investor communications." },
     medical: { title: "Medical & Pharma", desc: "Clinical trials, regulatory submissions." },
     legal: { title: "Legal & Administrative", desc: "Contracts, patents, notarizations." },
     technical: { title: "Technical & Industrial", desc: "Manuals, specifications, engineering." },
     interpreting: { title: "Interpreting", desc: "Remote, on‑site, consecutive, simultaneous." },
-
-    // ** New keys required by the bento grid and detail pages **
     sworn: { title: "Sworn / Certified Translation", desc: "Court‑admissible, apostille‑ready translations." },
     dtp: { title: "DTP & Formatting", desc: "Multilingual desktop publishing and typesetting." },
     certification: { title: "Certification Services", desc: "Notarization prep, legalization support." },
     quality: { title: "Quality & Editorial", desc: "Proofreading, editing, terminology management." },
     localization: { title: "Localization & Transcreation", desc: "Culture‑aware marketing and product adaptation." },
-
     fixedRate: "Fixed rate",
     fixedPrice: {
       eyebrow: "Transparent pricing",
@@ -184,6 +186,17 @@ export const en = {
     confirmation: { title: "Quote request received", desc: "A detailed proposal and payment link will be sent to your email shortly.", backHome: "Return to homepage" },
     docTypes: { legal: "Legal document", medical: "Medical record", financial: "Financial report", academic: "Academic diploma", technical: "Technical manual", other: "Other" },
     serviceTypes: { standard: "Standard translation", certified: "Certified translation", notarized: "Notarized translation" },
+
+    // Word count / file upload messages
+    countingWords: "Counting words…",
+    wordCountPrefix: "Word count: ",
+    noTextExtracted: " (no text extracted – may be scanned/image‑based)",
+    errorScanned: "Scanned document – text could not be extracted automatically. Please describe the content in the message below.",
+    errorImageNoText: "Images don't contain extractable text. Please describe your needs in the message below.",
+    errorNoText: "No text could be extracted from this file. It may be scanned or image‑based. Please describe the content below.",
+    errorImageProcess: "Could not process this image. Please describe your needs manually.",
+    errorReadFile: "Could not read the file. Please try another format or describe your needs manually.",
+    imagePlaceholder: "Please describe the image content, language pair, and any special requirements…",
   },
   about: {
     title: "About Smartlink",
@@ -209,6 +222,8 @@ export const en = {
     cred2: "Member of ATA & EUATC",
     cred3: "GDPR and HIPAA compliant processes",
     portraitCaption: "Smartlink headquarters – Tunis, Tunisia",
+    ourOffice: "Our Office",
+    teamImageAlt: "Smartlink team",
   },
   contact: {
     title: "Contact",
@@ -230,6 +245,7 @@ export const en = {
     successDesc: "We’ll get back to you within 24 hours.",
     sendAnother: "Send another message",
     sending: "Sending...",
+    mapTitle: "Office location map",
   },
   footer: {
     rights: "All rights reserved. Professional Language Services.",
