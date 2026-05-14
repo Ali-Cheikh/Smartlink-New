@@ -65,6 +65,8 @@ export const en = {
         quality: { title: "Quality & Editorial", desc: "Proofreading, editing, terminology management." },
         localization: { title: "Localization & Transcreation", desc: "Culture‑aware marketing and product adaptation." },
         interpreting: { title: "Interpreting", desc: "Remote or on‑site consecutive and simultaneous." },
+        translation: { title: "Translation", desc: "Document and text translation." },
+        other: { title: "Other", desc: "Other language services." },
       },
       industries: {
         legal: { title: "Legal & Judicial", desc: "Contracts, court filings, patents." },
@@ -105,7 +107,17 @@ export const en = {
     cta: "Continue to full quote",
     perWord: "per word",
   },
-  langs: { en: "English", fr: "French", ar: "Arabic" },
+  langs: { 
+    en: "English", 
+    fr: "French", 
+    ar: "Arabic",
+    de: "German",
+    es: "Spanish",
+    it: "Italian",
+    pt: "Portuguese",
+    zh: "Chinese",
+    ja: "Japanese",
+  },
   services: {
     title: "Our Services",
     subtitle: "B2B Translation & Localization",
@@ -121,6 +133,8 @@ export const en = {
     certification: { title: "Certification Services", desc: "Notarization prep, legalization support." },
     quality: { title: "Quality & Editorial", desc: "Proofreading, editing, terminology management." },
     localization: { title: "Localization & Transcreation", desc: "Culture‑aware marketing and product adaptation." },
+    translation: { title: "Translation", desc: "Document and text translation." },
+    other: { title: "Other", desc: "Other language services." },
     fixedRate: "Fixed rate",
     fixedPrice: {
       eyebrow: "Transparent pricing",
@@ -165,6 +179,17 @@ export const en = {
   quote: {
     title: "Request a Quote",
     subtitle: "Tell us about your project and we’ll prepare a tailored proposal.",
+    service: {
+      heading: "Service",
+      subheading: "Choose the type of service you need.",
+    },
+    interpreting: {
+      mode: "Interpreting mode",
+      simultaneous: "Simultaneous",
+      consecutive: "Consecutive",
+      locationPlaceholder: "Venue or online link",
+      noUploads: "Interpreting requests do not require document uploads.",
+    },
     upload: {
       title: "Upload your documents",
       desc: "Upload multiple files for a personalised quote covering formatting, certification, and deadlines.",
@@ -174,6 +199,7 @@ export const en = {
       company: "Company name (optional)",
       phone: "Phone number (optional)",
       message: "Additional notes or instructions",
+      messagePlaceholder: "Additional notes or instructions",
       submit: "Send request",
       success: "Request received! Our team will respond within 2 business hours.",
       fileTypes: "PDF · DOCX · XLSX · PPTX · JPG · PNG · ZIP",
@@ -181,6 +207,12 @@ export const en = {
       progress: "Uploading...",
       remove: "Remove",
       maxSize: "Max 50MB per file",
+      toggleFiles: "Upload files",
+      toggleLinks: "Provide links",
+      linksDescription: "Paste public file links (Drive, Dropbox, etc.).",
+      linkPlaceholder: "https://drive.google.com/...",
+      addLink: "Add link",
+      addMore: "Add more files",
     },
     project: {
       title: "Project details",
@@ -190,6 +222,8 @@ export const en = {
       industry: "Industry",
       deadline: "Desired deadline (optional)",
       reference: "Project reference / name (optional)",
+      referencePlaceholder: "e.g. Q2 Marketing Contract",
+      location: "Location (venue or online link)",
     },
     account: {
       prompt: "Already have an account?",
@@ -216,8 +250,6 @@ export const en = {
     step3: { short: "Review", title: "3. Review & submit", file: "Files", docType: "Document type", serviceType: "Service type", languages: "Language pair", wordCount: "Word count", price: "Estimated total", contact: "Contact details", paymentNote: "We will send a secure payment link and detailed quote to your email.", none: "No file selected" },
     docTypes: { legal: "Legal document", medical: "Medical record", financial: "Financial report", academic: "Academic diploma", technical: "Technical manual", other: "Other" },
     serviceTypes: { standard: "Standard translation", certified: "Certified translation", notarized: "Notarized translation" },
-
-    // Word count / file upload messages
     countingWords: "Counting words…",
     wordCountPrefix: "Word count: ",
     noTextExtracted: " (no text extracted – may be scanned/image‑based)",
@@ -227,6 +259,11 @@ export const en = {
     errorImageProcess: "Could not process this image. Please describe your needs manually.",
     errorReadFile: "Could not read the file. Please try another format or describe your needs manually.",
     imagePlaceholder: "Please describe the image content, language pair, and any special requirements…",
+    errors: {
+      filesFailed: "Please remove files that failed to compress or process.",
+      linksRequired: "Please add at least one link or switch to file upload.",
+      submissionFailed: "Submission failed. Please try again.",
+    },
   },
   about: {
     title: "About Smartlink",
