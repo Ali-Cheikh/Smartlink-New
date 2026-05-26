@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
-import handler from '../api/quote.ts';
+import handler from '../api/quote';
 
 const app = express();
 

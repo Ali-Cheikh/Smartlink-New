@@ -1,6 +1,6 @@
-import { authHeaders } from "./google.server.ts";
-import { GOOGLE_GATEWAYS, quoteConfig, validateQuoteConfig } from "./quote.config.ts";
-import { syncQuoteToManagementSheet } from "./managementSheet.ts";
+import { authHeaders } from "./google.server";
+import { GOOGLE_GATEWAYS, quoteConfig, validateQuoteConfig } from "./quote.config";
+import { syncQuoteToManagementSheet } from "./managementSheet";
 
 export type QuoteFile = {
   name: string;
