@@ -404,7 +404,7 @@ async function uploadDriveFile(
     base64Data +
     closeDelim;
 
-  const url = `${GOOGLE_GATEWAYS.driveUpload}/files?uploadType=multipart&fields=id,webViewLink`;
+  const url = `${GOOGLE_GATEWAYS.driveUpload}/files?uploadType=multipart&fields=id,webViewLink&supportsAllDrives=true`;
   const headers = await authHeaders();
   headers["Content-Type"] = `multipart/related; boundary=${boundary}`;
 
