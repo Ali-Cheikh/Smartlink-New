@@ -1,5 +1,5 @@
-import { authHeaders } from "./google.server";
-import { GOOGLE_GATEWAYS, quoteConfig } from "./quote.config";
+import { authHeaders } from "./google.server.js";
+import { GOOGLE_GATEWAYS, quoteConfig } from "./quote.config.js";
 
 type QuoteFileLite = {
   name: string;

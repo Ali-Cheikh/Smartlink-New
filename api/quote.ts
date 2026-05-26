@@ -1,4 +1,4 @@
-import { submitQuote } from "../server/functions";
+import { submitQuote } from "../server/functions.js";
 
 type IncomingFile = {
   name?: string;

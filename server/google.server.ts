@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { JWT } from "google-auth-library";
-import { quoteConfig } from "./quote.config";
+import { quoteConfig } from "./quote.config.js";
 
 export async function getGoogleAccessToken(): Promise<string> {
   const email = quoteConfig.sheets.serviceAccountEmail;
