@@ -239,7 +239,7 @@ function HomePage() {
                     <p className="mt-2 text-sm text-muted-foreground">{item.desc}</p>
                     <Link to="/quote" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent">
                       {t("home.useCases.cardCta")} <ArrowRight size={14} />
-                    </Link>
+                    </Link> 
                   </div>
                 </div>
               ))}
