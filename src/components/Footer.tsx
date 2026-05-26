@@ -23,6 +23,14 @@ export function Footer() {
             © {currentYear} Smartlink. <br />
             {t("footer.rights")}
           </p>
+          <a
+            href="https://smartlinklanguageservices.com"
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 text-xs font-semibold text-primary-foreground/80 underline underline-offset-4 hover:text-white"
+          >
+            smartlinklanguageservices.com
+          </a>
         </div>
         <nav aria-labelledby="footer-nav">
           <h4 id="footer-nav" className="text-xs font-bold uppercase tracking-widest">{t("footer.nav")}</h4>
@@ -39,7 +47,7 @@ export function Footer() {
             <p>123 Rue de la Traduction,<br />75008 Paris, France</p>
             <div className="flex flex-col space-y-1">
               <a href="tel:+33123456789" className="transition-colors hover:text-white">+33 1 23 45 67 89</a>
-              <a href="mailto:hello@smartlink.tn" className="transition-colors hover:text-white">hello@smartlink.tn</a>
+              <a href="mailto:hello@smartlinklanguageservices.com" className="transition-colors hover:text-white">hello@smartlinklanguageservices.com</a>
             </div>
             <a href="https://google.com" target="_blank" rel="noreferrer" className="inline-block mt-2 text-xs font-bold underline underline-offset-4 hover:text-white">
               {t("footer.get_directions")}

@@ -15,8 +15,8 @@ import { ShieldCheck, Target, Users, Lock, Zap ,
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About – Smartlink Enterprise Translation" },
-      { name: "description", content: "Smartlink is a B2B language service provider with ISO 17100 certification." },
+      { title: "About – Smartlink Language Services" },
+      { name: "description", content: "About Smartlink Language Services: international translation and interpreting specialized in English, French, and Arabic." },
     ],
   }),
   component: AboutPage,

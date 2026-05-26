@@ -31,10 +31,10 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Smartlink – Enterprise Translation & Localization" },
+      { title: "Smartlink Language Services" },
       {
         name: "description",
-        content: "Certified translation, localization, and interpreting for multinational organizations.",
+        content: "International translation and interpreting services specialized in English, French, and Arabic.",
       },
     ],
   }),

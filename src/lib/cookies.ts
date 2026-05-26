@@ -2,7 +2,7 @@ export type CookieCategory = "essential" | "analytics" | "preferences" | "market
 
 export type CookiePreferences = Record<CookieCategory, boolean>;
 
-export const COOKIE_STORAGE_KEY = "traduitout.cookiePreferences";
+export const COOKIE_STORAGE_KEY = "smartlinklanguageservices.cookiePreferences";
 
 export const defaultCookiePreferences: CookiePreferences = {
   essential: true,

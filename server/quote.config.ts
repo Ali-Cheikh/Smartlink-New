@@ -1,16 +1,21 @@
 export type QuoteConfig = {
-  google: {
-    clientId: string;
-    clientSecret: string;
-    refreshToken: string;
-    redirectUri: string;
-  };
   drive: {
     folderId: string;
   };
-  gmail: {
+  sheets: {
+    spreadsheetId: string;
+    serviceAccountEmail: string;
+    serviceAccountPrivateKey: string;
+  };
+  resend: {
+    apiKey: string;
     fromEmail: string;
-    toEmail: string;
+  };
+  pumble: {
+    webhookUrl: string;
+  };
+  session: {
+    secret: string;
   };
   subjectPrefix: string;
 };
@@ -18,24 +23,28 @@ export type QuoteConfig = {
 export const GOOGLE_GATEWAYS = {
   drive: "https://www.googleapis.com/drive/v3",
   driveUpload: "https://www.googleapis.com/upload/drive/v3",
-  gmail: "https://gmail.googleapis.com/gmail/v1",
+  sheets: "https://sheets.googleapis.com/v4",
 };
 
 export const quoteConfig: QuoteConfig = {
-  google: {
-    clientId: process.env.GOOGLE_CLIENT_ID || "",
-    clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
-    refreshToken: process.env.GOOGLE_REFRESH_TOKEN || "",
-    redirectUri:
-      process.env.GOOGLE_REDIRECT_URI ||
-      "https://developers.google.com/oauthplayground",
-  },
   drive: {
     folderId: process.env.GOOGLE_DRIVE_FOLDER_ID || "",
   },
-  gmail: {
-    fromEmail: process.env.GOOGLE_GMAIL_FROM || "",
-    toEmail: process.env.GOOGLE_GMAIL_TO || "",
+  sheets: {
+    spreadsheetId:
+      process.env.GOOGLE_SHEETS_ID || process.env.GOOGLE_SHEETS_SPREADSHEET_ID || "",
+    serviceAccountEmail: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || "",
+    serviceAccountPrivateKey: process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY || "",
+  },
+  resend: {
+    apiKey: process.env.RESEND_API_KEY || "",
+    fromEmail: process.env.RESEND_FROM_EMAIL || "",
+  },
+  pumble: {
+    webhookUrl: process.env.PUMBLE_WEBHOOK_URL || "",
+  },
+  session: {
+    secret: process.env.SESSION_SECRET || "",
   },
   subjectPrefix: process.env.QUOTE_SUBJECT_PREFIX || "Smartlink Quote",
 };
@@ -43,16 +52,14 @@ export const quoteConfig: QuoteConfig = {
 export function validateQuoteConfig() {
   const missing: string[] = [];
 
-  if (!quoteConfig.google.clientId) missing.push("GOOGLE_CLIENT_ID");
-  if (!quoteConfig.google.clientSecret) missing.push("GOOGLE_CLIENT_SECRET");
-  if (!quoteConfig.google.refreshToken) missing.push("GOOGLE_REFRESH_TOKEN");
   if (!quoteConfig.drive.folderId) missing.push("GOOGLE_DRIVE_FOLDER_ID");
-
-  const from = quoteConfig.gmail.fromEmail;
-  const to = quoteConfig.gmail.toEmail;
-  if (!from && !to) {
-    missing.push("GOOGLE_GMAIL_FROM or GOOGLE_GMAIL_TO");
-  }
+  if (!quoteConfig.sheets.spreadsheetId) missing.push("GOOGLE_SHEETS_ID");
+  if (!quoteConfig.sheets.serviceAccountEmail) missing.push("GOOGLE_SERVICE_ACCOUNT_EMAIL");
+  if (!quoteConfig.sheets.serviceAccountPrivateKey) missing.push("GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY");
+  if (!quoteConfig.resend.apiKey) missing.push("RESEND_API_KEY");
+  if (!quoteConfig.resend.fromEmail) missing.push("RESEND_FROM_EMAIL");
+  if (!quoteConfig.pumble.webhookUrl) missing.push("PUMBLE_WEBHOOK_URL");
+  if (!quoteConfig.session.secret) missing.push("SESSION_SECRET");
 
   if (missing.length) {
     throw new Error(`Missing environment values: ${missing.join(", ")}`);

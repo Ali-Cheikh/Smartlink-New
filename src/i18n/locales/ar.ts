@@ -13,12 +13,12 @@ export const ar = {
   },
   logo: {
     name: "سمارت لينك",
-    title: "خدمات الترجمة والتعريب للشركات",
+    title: "خدمات ترجمة وتفسير دولية",
   },
   hero: {
-    eyebrow: "سمارت لينك | حلول لغوية عالمية",
-    headline: "ترجمة وتعريب وخدمات لغوية للشركات.",
-    subhead: "خدمات ترجمة B2B تشمل المجالات القانونية والمالية والطبية والتقنية والحكومية.",
+    eyebrow: "smartlinklanguageservices.com",
+    headline: "خدمات ترجمة وتفسير دولية.",
+    subhead: "متخصصون في ثلاث لغات متوسطية: الإنجليزية والفرنسية والعربية.",
     cta: "اطلب عرض سعر",
     secondary: "تصفح الخدمات",
     badges: {
@@ -27,7 +27,7 @@ export const ar = {
       fast: "تسليم خلال 24 ساعة",
     },
     stats: {
-      languages: { value: "+200", label: "زوج لغوي" },
+      languages: { value: "3", label: "لغات عمل" },
       industries: { value: "+10", label: "قطاع مخدوم" },
       serviceTypes: { value: "6", label: "خدمات أساسية" },
       turnaround: { value: "24 ساعة", label: "تسليم عاجل" },
@@ -119,7 +119,7 @@ export const ar = {
   services: {
     title: "خدماتنا",
     subtitle: "ترجمة وتعريب B2B",
-    message: "خدمات لغوية معتمدة للمجالات القانونية والمالية والطبية والتقنية.",
+    message: "خدمات ترجمة وتفسير دولية متخصصة في الإنجليزية والفرنسية والعربية.",
     certified: { title: "ترجمة معتمدة / محلفة", desc: "جاهزة للمحاكم والأبوستيل." },
     business: { title: "الشركات والمالية", desc: "تقارير، عقود، اتصالات مستثمرين." },
     medical: { title: "الطبي والصيدلاني", desc: "تجارب سريرية، طلبات تسجيل." },
@@ -211,6 +211,8 @@ export const ar = {
       linkPlaceholder: "https://drive.google.com/...",
       addLink: "إضافة رابط",
       addMore: "إضافة المزيد من الملفات",
+      requiredFor: "رابط مطلوب للملف:",
+      fallbackNotice: "بعض الملفات تعذر ضغطها بشكل كافٍ. أضف روابط عامة لهذه الملفات لإكمال الإرسال بسلاسة.",
     },
     project: {
       title: "تفاصيل المشروع",
@@ -260,6 +262,8 @@ export const ar = {
     errors: {
       filesFailed: "يرجى إزالة الملفات التي فشل ضغطها أو معالجتها.",
       linksRequired: "يرجى إضافة رابط واحد على الأقل أو التحول إلى رفع الملفات.",
+      linksOrFilesRequired: "يرجى رفع ملف واحد على الأقل أو إضافة رابط واحد على الأقل.",
+      missingFallbackLinks: "يرجى إضافة روابط للملفات التي تعذر ضغطها.",
       submissionFailed: "فشل الإرسال. يرجى المحاولة مرة أخرى.",
     },
   },

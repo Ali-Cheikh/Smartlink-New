@@ -13,12 +13,12 @@ export const fr = {
   },
   logo: {
     name: "Smartlink",
-    title: "Traduction et localisation d'entreprise",
+    title: "Services internationaux de traduction et d'interprétation",
   },
   hero: {
-    eyebrow: "Smartlink | Solutions linguistiques globales",
-    headline: "Traduction, interprétation et localisation pour entreprises.",
-    subhead: "Services linguistiques B2B couvrant les domaines juridique, financier, médical, technique et gouvernemental.",
+    eyebrow: "smartlinklanguageservices.com",
+    headline: "Services internationaux de traduction et d'interprétation.",
+    subhead: "Spécialisés dans trois langues méditerranéennes : anglais, français et arabe.",
     cta: "Demander un devis",
     secondary: "Voir les services",
     badges: {
@@ -27,7 +27,7 @@ export const fr = {
       fast: "Livraison en 24 h",
     },
     stats: {
-      languages: { value: "+200", label: "paires de langues" },
+      languages: { value: "3", label: "langues de travail" },
       industries: { value: "+10", label: "secteurs desservis" },
       serviceTypes: { value: "6", label: "services principaux" },
       turnaround: { value: "24 h", label: "livraison express" },
@@ -119,7 +119,7 @@ export const fr = {
   services: {
     title: "Nos services",
     subtitle: "Traduction & Localisation B2B",
-    message: "Services linguistiques certifiés pour les secteurs juridique, financier, médical et technique.",
+    message: "Services internationaux de traduction et d'interprétation spécialisés en anglais, français et arabe.",
     certified: { title: "Assermenté / Certifié", desc: "Prêt pour les tribunaux et l'apostille." },
     business: { title: "Entreprise & Finance", desc: "Rapports, contrats, communications investisseurs." },
     medical: { title: "Médical & Pharma", desc: "Essais cliniques, soumissions réglementaires." },
@@ -177,6 +177,17 @@ export const fr = {
   quote: {
     title: "Demander un devis",
     subtitle: "Parlez-nous de votre projet et nous préparerons une proposition adaptée.",
+    service: {
+      heading: "Service",
+      subheading: "Choisissez le type de service dont vous avez besoin.",
+    },
+    interpreting: {
+      mode: "Mode d'interprétation",
+      simultaneous: "Simultanée",
+      consecutive: "Consécutive",
+      locationPlaceholder: "Lieu ou lien en ligne",
+      noUploads: "Les demandes d'interprétation ne nécessitent pas de téléversement de documents.",
+    },
     upload: {
       title: "Soumettez vos documents",
       desc: "Téléversez des fichiers pour un devis personnalisé incluant mise en forme, certification et délais.",
@@ -186,6 +197,7 @@ export const fr = {
       company: "Nom de l'entreprise (facultatif)",
       phone: "Numéro de téléphone (facultatif)",
       message: "Notes ou instructions supplémentaires",
+      messagePlaceholder: "Notes ou instructions supplémentaires",
       submit: "Envoyer la demande",
       success: "Demande reçue ! Notre équipe répondra dans les 2 heures ouvrées.",
       fileTypes: "PDF · DOCX · XLSX · PPTX · JPG · PNG · ZIP",
@@ -193,6 +205,14 @@ export const fr = {
       progress: "Téléversement...",
       remove: "Supprimer",
       maxSize: "50 Mo maximum par fichier",
+      toggleFiles: "Téléverser des fichiers",
+      toggleLinks: "Fournir des liens",
+      linksDescription: "Collez des liens publics vers vos fichiers (Drive, Dropbox, etc.).",
+      linkPlaceholder: "https://drive.google.com/...",
+      addLink: "Ajouter un lien",
+      addMore: "Ajouter d'autres fichiers",
+      requiredFor: "Lien requis pour :",
+      fallbackNotice: "Certains fichiers n'ont pas pu être suffisamment compressés. Ajoutez des liens publics pour finaliser l'envoi sans interruption.",
     },
     project: {
       title: "Détails du projet",
@@ -202,6 +222,7 @@ export const fr = {
       industry: "Secteur",
       deadline: "Date limite souhaitée (facultatif)",
       reference: "Référence du projet / nom (facultatif)",
+      referencePlaceholder: "ex. Contrat marketing T2",
       location: "Lieu (lieu physique ou lien en ligne)",
     },
     account: {
@@ -238,6 +259,13 @@ export const fr = {
     errorImageProcess: "Impossible de traiter cette image. Veuillez décrire vos besoins manuellement.",
     errorReadFile: "Impossible de lire le fichier. Veuillez essayer un autre format ou décrire vos besoins manuellement.",
     imagePlaceholder: "Veuillez décrire le contenu de l'image, la paire de langues et toute exigence particulière…",
+    errors: {
+      filesFailed: "Veuillez retirer les fichiers dont la compression ou le traitement a échoué.",
+      linksRequired: "Ajoutez au moins un lien ou passez au téléversement de fichiers.",
+      linksOrFilesRequired: "Veuillez téléverser au moins un fichier ou fournir au moins un lien.",
+      missingFallbackLinks: "Veuillez ajouter des liens pour les fichiers qui n'ont pas pu être compressés.",
+      submissionFailed: "L'envoi a échoué. Veuillez réessayer.",
+    },
   },
   about: {
     title: "À propos de Smartlink",

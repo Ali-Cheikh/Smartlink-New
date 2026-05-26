@@ -8,10 +8,10 @@ import ClickSpark from '@/components/ClickSpark';
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact – Smartlink Enterprise Translation" },
+      { title: "Contact – Smartlink Language Services" },
       {
         name: "description",
-        content: "Reach the Smartlink office in Tunis for certified translation and localization inquiries.",
+        content: "Contact Smartlink Language Services for international translation and interpreting in English, French, and Arabic.",
       },
     ],
   }),
@@ -103,7 +103,7 @@ function ContactPage() {
               <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
                 <InfoCard Icon={MapPin} label={t("contact.address")} value="Smartlink Office, Tunis, Tunisia" />
                 <InfoCard Icon={Phone} label={t("contact.phone")} value="+216 71 000 000" />
-                <InfoCard Icon={Mail} label={t("contact.email")} value="office@smartlink.tn" />
+                <InfoCard Icon={Mail} label={t("contact.email")} value="office@smartlinklanguageservices.com" />
               </div>
 
               <div className="rounded-2xl bg-surface-lowest p-1 shadow-soft overflow-hidden space-y-3">

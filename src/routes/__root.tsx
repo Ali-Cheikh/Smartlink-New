@@ -34,13 +34,13 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Traduitout — Sworn Translation Office, Tunisia" },
+      { title: "Smartlink Language Services" },
       {
         name: "description",
         content:
-          "Maitre Mohamed Ben Chikha — sworn translator and interpreter. Certified translation in English, French, and Arabic.",
+          "Smartlink Language Services — international translation and interpreting services specialized in English, French, and Arabic.",
       },
-      { name: "author", content: "Traduitout" },
+      { name: "author", content: "Smartlink Language Services" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

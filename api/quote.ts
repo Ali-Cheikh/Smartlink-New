@@ -1,4 +1,4 @@
-import { submitQuote } from "../server/functions";
+import { submitQuote } from "../server/functions.ts";
 
 type IncomingFile = {
   name?: string;
@@ -7,7 +7,7 @@ type IncomingFile = {
 };
 
 type QuoteRequestBody = {
-  payload?: Record<string, string>;
+  payload?: Record<string, unknown>;
   files?: IncomingFile[];
 };
 

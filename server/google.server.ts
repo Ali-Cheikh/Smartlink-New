@@ -1,34 +1,31 @@
 import "dotenv/config";
-import { OAuth2Client } from "google-auth-library";
-import { quoteConfig } from "./quote.config";
-
-let cachedToken: string | null = null;
-let tokenExpiry = 0;
+import { JWT } from "google-auth-library";
+import { quoteConfig } from "./quote.config.ts";
 
 export async function getGoogleAccessToken(): Promise<string> {
-  if (cachedToken && Date.now() < tokenExpiry) {
-    return cachedToken;
-  }
+  const email = quoteConfig.sheets.serviceAccountEmail;
+  const privateKey = normalizePrivateKey(quoteConfig.sheets.serviceAccountPrivateKey);
 
-  const clientId = quoteConfig.google.clientId;
-  const clientSecret = quoteConfig.google.clientSecret;
-  const refreshToken = quoteConfig.google.refreshToken;
-
-  if (!clientId || !clientSecret || !refreshToken) {
+  if (!email || !privateKey) {
     throw new Error(
-      "Missing OAuth2 credentials: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN"
+      "Missing service account credentials: GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY"
     );
   }
 
-  const oauth2Client = new OAuth2Client(clientId, clientSecret, quoteConfig.google.redirectUri);
-  oauth2Client.setCredentials({ refresh_token: refreshToken });
+  const jwt = new JWT({
+    email,
+    key: privateKey,
+    scopes: [
+      "https://www.googleapis.com/auth/drive",
+      "https://www.googleapis.com/auth/spreadsheets",
+    ],
+  });
 
-  const { token } = await oauth2Client.getAccessToken();
-  if (!token) throw new Error("Failed to get access token from refresh token");
+  const credentials = await jwt.authorize();
+  const token = credentials.access_token;
+  if (!token) throw new Error("Failed to get access token from service account");
 
-  cachedToken = token;
-  tokenExpiry = Date.now() + 55 * 60 * 1000;
-  return cachedToken;
+  return token;
 }
 
 export async function authHeaders(): Promise<Record<string, string>> {
@@ -36,4 +33,12 @@ export async function authHeaders(): Promise<Record<string, string>> {
   return {
     Authorization: `Bearer ${token}`,
   };
+}
+
+function normalizePrivateKey(value: string) {
+  return value
+    .trim()
+    .replace(/^"|"$/g, "")
+    .replace(/\\r?\\n/g, "\n")
+    .replace(/\r\n/g, "\n");
 }

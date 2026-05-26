@@ -1,5 +1,6 @@
-import { authHeaders } from "./google.server";
-import { GOOGLE_GATEWAYS, quoteConfig, validateQuoteConfig } from "./quote.config";
+import { authHeaders } from "./google.server.ts";
+import { GOOGLE_GATEWAYS, quoteConfig, validateQuoteConfig } from "./quote.config.ts";
+import { syncQuoteToManagementSheet } from "./managementSheet.ts";
 
 export type QuoteFile = {
   name: string;
@@ -9,6 +10,7 @@ export type QuoteFile = {
 
 export type QuotePayload = {
   orderId?: string;
+  submittedAt?: string;
   name?: string;
   email?: string;
   company?: string;
@@ -71,12 +73,26 @@ export async function submitQuote(
     orderId,
     email
   );
-  const providedLinks = Array.isArray((payload as any).links) ? (payload as any).links : [];
-  await sendInternalQuoteEmail({
+  const providedLinks = Array.isArray(payload.links)
+    ? payload.links.filter((value): value is string => typeof value === "string" && Boolean(value.trim()))
+    : [];
+  const allFileLinks = [...driveUploads.map((f) => f.webViewLink).filter(Boolean), ...providedLinks];
+
+  // Every quote submission is tracked as a project in the management sheet.
+  await syncQuoteToManagementSheet({
+    payload,
+    files,
+    orderId,
+    clientId,
+    driveLinks: driveUploads.map((f) => f.webViewLink).filter(Boolean),
+    providedLinks,
+  });
+
+  await sendPumbleAlert({
     payload,
     clientId,
     orderId,
-    driveLinks: [...driveUploads.map((f) => f.webViewLink).filter(Boolean), ...providedLinks],
+    driveLinks: allFileLinks,
   });
 
   if (email) {
@@ -85,7 +101,7 @@ export async function submitQuote(
       files,
       clientId,
       orderId,
-      driveLinks: [...driveUploads.map((f) => f.webViewLink).filter(Boolean), ...providedLinks],
+      driveLinks: allFileLinks,
     });
   }
 
@@ -93,7 +109,7 @@ export async function submitQuote(
     clientId,
     orderId,
     driveFileIds: driveUploads.map((f) => f.id).filter(Boolean),
-    driveLinks: [...driveUploads.map((f) => f.webViewLink).filter(Boolean), ...(providedLinks || [])],
+    driveLinks: allFileLinks,
   };
 }
 
@@ -128,35 +144,7 @@ export async function sendInternalQuoteEmail(params: {
   orderId: string;
   driveLinks: string[];
 }) {
-  const from = quoteConfig.gmail.fromEmail || quoteConfig.gmail.toEmail;
-  const to = quoteConfig.gmail.toEmail || quoteConfig.gmail.fromEmail;
-  if (!from || !to) {
-    throw new Error("Missing Gmail from/to email configuration");
-  }
-
-  const subject = buildSubject({
-    prefix: `${quoteConfig.subjectPrefix} INBOX`,
-    clientId: params.clientId,
-    email: params.payload.email || "",
-    orderId: params.orderId,
-  });
-
-  const text = buildQuoteText(
-    params.payload,
-    params.clientId,
-    params.orderId,
-    params.driveLinks
-  );
-
-  const rawMessage = createMimeMessage({
-    from,
-    to,
-    subject,
-    text,
-    attachments: [],
-  });
-
-  await sendGmailMessage(toBase64Url(rawMessage));
+  await sendPumbleAlert(params);
 }
 
 export async function sendClientConfirmationEmail(params: {
@@ -166,10 +154,10 @@ export async function sendClientConfirmationEmail(params: {
   orderId: string;
   driveLinks: string[];
 }) {
-  const from = quoteConfig.gmail.fromEmail || quoteConfig.gmail.toEmail;
+  const from = quoteConfig.resend.fromEmail;
   const to = params.payload.email || "";
   if (!from || !to) {
-    throw new Error("Missing client email address");
+    throw new Error("Missing client email address or Resend from email");
   }
 
   const subject = buildSubject({
@@ -186,15 +174,16 @@ export async function sendClientConfirmationEmail(params: {
     params.driveLinks
   );
 
-  const rawMessage = createMimeMessage({
+  await sendResendEmail({
     from,
     to,
     subject,
     text,
-    attachments: params.files,
+    attachments: params.files.map((file) => ({
+      filename: file.name,
+      content: file.data.toString("base64"),
+    })),
   });
-
-  await sendGmailMessage(toBase64Url(rawMessage));
 }
 
 function buildSubject(params: {
@@ -276,6 +265,61 @@ function buildClientConfirmationText(
   ].join("\n");
 }
 
+async function sendPumbleAlert(params: {
+  payload: QuotePayload;
+  clientId: string;
+  orderId: string;
+  driveLinks: string[];
+}) {
+  const webhookUrl = quoteConfig.pumble.webhookUrl;
+  if (!webhookUrl) {
+    throw new Error("Missing Pumble webhook URL");
+  }
+
+  const serviceLabel = params.payload.serviceType || "translation";
+  const clientName = params.payload.name || params.payload.company || "Unknown client";
+  const lines = [
+    `New Smartlink quote`,
+    `Client: ${clientName}`,
+    `Order: ${params.orderId}`,
+    `Client ID: ${params.clientId}`,
+    `Service: ${serviceLabel}`,
+    `Languages: ${params.payload.sourceLang || ""} -> ${params.payload.targetLang || ""}`,
+  ];
+
+  if (params.payload.serviceType === "interpreting") {
+    lines.push(
+      `Interpreting mode: ${params.payload.interpretingMode || ""}`,
+      `Interpreting date: ${params.payload.interpretingDate || ""}`,
+      `Interpreting location: ${params.payload.interpretingLocation || ""}`
+    );
+  }
+
+  lines.push(
+    `Uploads / links: ${params.driveLinks.length}`,
+    ...params.driveLinks.map((link) => `- ${link}`)
+  );
+
+  if (params.payload.message) {
+    lines.push(`Message: ${params.payload.message}`);
+  }
+
+  const res = await fetch(webhookUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      text: lines.join("\n"),
+    }),
+  });
+
+  if (!res.ok) {
+    const txt = await res.text();
+    throw new Error(`Pumble webhook failed [${res.status}]: ${txt}`);
+  }
+}
+
 function createMimeMessage(params: {
   from: string;
   to: string;
@@ -332,14 +376,6 @@ function createMimeMessage(params: {
   return parts.join("\r\n");
 }
 
-function toBase64Url(message: string) {
-  return Buffer.from(message)
-    .toString("base64")
-    .replace(/\+/g, "-")
-    .replace(/\//g, "_")
-    .replace(/=+$/g, "");
-}
-
 function sanitizeFileName(name: string) {
   return name.replace(/[\\/:*?\"<>|]/g, "_");
 }
@@ -391,19 +427,30 @@ async function uploadDriveFile(
   };
 }
 
-async function sendGmailMessage(raw: string) {
-  const url = `${GOOGLE_GATEWAYS.gmail}/users/me/messages/send`;
-  const headers = await authHeaders();
-  headers["Content-Type"] = "application/json";
-
-  const res = await fetch(url, {
+async function sendResendEmail(params: {
+  from: string;
+  to: string;
+  subject: string;
+  text: string;
+  attachments?: Array<{ filename: string; content: string }>;
+}) {
+  const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers,
-    body: JSON.stringify({ raw }),
+    headers: {
+      Authorization: `Bearer ${quoteConfig.resend.apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: params.from,
+      to: params.to,
+      subject: params.subject,
+      text: params.text,
+      attachments: params.attachments,
+    }),
   });
 
   if (!res.ok) {
     const txt = await res.text();
-    throw new Error(`Gmail send failed [${res.status}]: ${txt}`);
+    throw new Error(`Resend send failed [${res.status}]: ${txt}`);
   }
 }

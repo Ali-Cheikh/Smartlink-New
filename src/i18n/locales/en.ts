@@ -15,12 +15,12 @@ export const en = {
   },
   logo: {
     name: "Smartlink",
-    title: "Enterprise Translation & Localization",
+    title: "International Translation and Interpreting Services",
   },
   hero: {
-    eyebrow: "Smartlink | Global Language Solutions",
-    headline: "Enterprise translation, interpreting, and localization.",
-    subhead: "B2B language services across legal, financial, medical, technical, and governmental domains.",
+    eyebrow: "smartlinklanguageservices.com",
+    headline: "International translation and interpreting services.",
+    subhead: "Specialized in three Mediterranean languages: English, French, and Arabic.",
     cta: "Request a Quote",
     secondary: "View Services",
     badges: {
@@ -29,7 +29,7 @@ export const en = {
       fast: "24h Turnaround",
     },
     stats: {
-      languages: { value: "200+", label: "language pairs" },
+      languages: { value: "3", label: "working languages" },
       industries: { value: "10+", label: "sectors served" },
       serviceTypes: { value: "6", label: "core services" },
       turnaround: { value: "24h", label: "express delivery" },
@@ -121,7 +121,7 @@ export const en = {
   services: {
     title: "Our Services",
     subtitle: "B2B Translation & Localization",
-    message: "Certified language services for legal, financial, medical, and technical industries.",
+    message: "International translation and interpreting services specialized in English, French, and Arabic.",
     certified: { title: "Sworn / Certified", desc: "Court‑admissible, apostille‑ready." },
     business: { title: "Corporate & Financial", desc: "Reports, contracts, investor communications." },
     medical: { title: "Medical & Pharma", desc: "Clinical trials, regulatory submissions." },
@@ -213,6 +213,8 @@ export const en = {
       linkPlaceholder: "https://drive.google.com/...",
       addLink: "Add link",
       addMore: "Add more files",
+      requiredFor: "Required link for:",
+      fallbackNotice: "Some files could not be compressed enough. Add public links for those files to submit seamlessly.",
     },
     project: {
       title: "Project details",
@@ -262,6 +264,8 @@ export const en = {
     errors: {
       filesFailed: "Please remove files that failed to compress or process.",
       linksRequired: "Please add at least one link or switch to file upload.",
+      linksOrFilesRequired: "Please upload at least one file or provide at least one link.",
+      missingFallbackLinks: "Please add links for files that could not be compressed.",
       submissionFailed: "Submission failed. Please try again.",
     },
   },

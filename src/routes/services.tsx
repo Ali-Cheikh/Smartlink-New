@@ -27,8 +27,8 @@ import {
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services – Smartlink Enterprise Translation" },
-      { name: "description", content: "Certified translation, DTP, localization, and interpreting for 10+ industries." },
+      { title: "Services – Smartlink Language Services" },
+      { name: "description", content: "International translation and interpreting services in English, French, and Arabic." },
     ],
   }),
   component: ServicesPage,

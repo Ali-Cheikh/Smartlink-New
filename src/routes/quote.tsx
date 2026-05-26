@@ -18,13 +18,13 @@ export const Route = createFileRoute("/quote")({
   component: QuotePage,
   head: () => ({
     meta: [
-      { title: "Request a Quote – Smartlink" },
+      { title: "Request a Quote – Smartlink Language Services" },
       {
         name: "description",
         content:
-          "Get an instant translation estimate or upload multiple documents for a tailored enterprise quote.",
+          "Request international translation and interpreting services specialized in English, French, and Arabic.",
       },
-      { property: "og:title", content: "Request a Quote – Smartlink" },
+      { property: "og:title", content: "Request a Quote – Smartlink Language Services" },
       {
         property: "og:description",
         content: "Instant calculator + multi‑file upload for custom B2B proposals.",
@@ -45,6 +45,13 @@ type PreparedFile = {
   file: File;
   status: FileEntry["status"];
   error?: string;
+};
+
+type LinkEntry = {
+  id: string;
+  url: string;
+  label?: string;
+  required?: boolean;
 };
 
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
@@ -70,7 +77,7 @@ function QuotePage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Supported languages
-  const languages = ["en", "fr", "ar", "de", "es", "it", "pt", "zh", "ja"] as const;
+  const languages = ["en", "fr", "ar"] as const;
   const allServiceTypes = ["translation", "interpreting", "other"] as const;
 
   // interpreting specific
@@ -93,6 +100,29 @@ function QuotePage() {
     }));
 
     setFiles((prev) => [...prev, ...addedFiles]);
+
+    // If some files cannot be compressed to the API-safe limit, add link fallback rows automatically.
+    const failedForSize = addedFiles.filter(
+      (entry) => entry.status === "error" && /4MB/i.test(entry.error || "")
+    );
+
+    if (failedForSize.length > 0) {
+      setUseLinks(true);
+      setLinks((prev) => {
+        const existingLabels = new Set(prev.map((l) => l.label).filter(Boolean));
+        const toAdd: LinkEntry[] = [];
+        for (const failed of failedForSize) {
+          if (existingLabels.has(failed.file.name)) continue;
+          toAdd.push({
+            id: Math.random().toString(36).substring(2, 11),
+            url: "",
+            label: failed.file.name,
+            required: true,
+          });
+        }
+        return [...prev, ...toAdd];
+      });
+    }
 
     // Extract word counts asynchronously
     for (const entry of addedFiles) {
@@ -145,13 +175,32 @@ function QuotePage() {
     setLoading(true);
 
     const validFiles = files.filter((f) => f.status !== "error");
-    if (!validFiles.length && files.length) {
-      alert(t("quote.errors.filesFailed"));
+    const normalizedLinks = links.map((l) => ({ ...l, url: l.url.trim() }));
+    const providedLinks = normalizedLinks.map((l) => l.url).filter(Boolean);
+    const hasRequiredMissing = normalizedLinks.some((l) => l.required && !l.url);
+
+    if (formData.serviceType !== "interpreting" && hasRequiredMissing) {
+      alert(t("quote.errors.missingFallbackLinks"));
       setLoading(false);
       return;
     }
 
-    if (formData.serviceType !== "interpreting" && useLinks && links.filter(Boolean).length === 0) {
+    if (
+      formData.serviceType !== "interpreting" &&
+      validFiles.length === 0 &&
+      providedLinks.length === 0
+    ) {
+      alert(t("quote.errors.linksOrFilesRequired"));
+      setLoading(false);
+      return;
+    }
+
+    if (
+      formData.serviceType !== "interpreting" &&
+      useLinks &&
+      providedLinks.length === 0 &&
+      validFiles.length === 0
+    ) {
       alert(t("quote.errors.linksRequired"));
       setLoading(false);
       return;
@@ -160,7 +209,7 @@ function QuotePage() {
     const payload = {
       ...formData,
       submittedAt: new Date().toISOString(),
-      links: formData.serviceType === "interpreting" ? [] : links.filter(Boolean),
+      links: formData.serviceType === "interpreting" ? [] : providedLinks,
       interpretingMode: formData.serviceType === "interpreting" ? interpretingMode : undefined,
       interpretingDate: formData.serviceType === "interpreting" ? interpretingDate : undefined,
       interpretingLocation: formData.serviceType === "interpreting" ? interpretingLocation : undefined,
@@ -180,18 +229,21 @@ function QuotePage() {
 
   // Link submission state
   const [useLinks, setUseLinks] = useState(false);
-  const [links, setLinks] = useState<string[]>([]);
+  const [links, setLinks] = useState<LinkEntry[]>([]);
 
-  function addLink() {
-    setLinks((s) => [...s, ""]);
+  function addLink(label?: string, required = false) {
+    setLinks((s) => [
+      ...s,
+      { id: Math.random().toString(36).substring(2, 11), url: "", label, required },
+    ]);
   }
 
-  function updateLink(idx: number, value: string) {
-    setLinks((s) => s.map((l, i) => (i === idx ? value : l)));
+  function updateLink(id: string, value: string) {
+    setLinks((s) => s.map((l) => (l.id === id ? { ...l, url: value } : l)));
   }
 
-  function removeLink(idx: number) {
-    setLinks((s) => s.filter((_, i) => i !== idx));
+  function removeLink(id: string) {
+    setLinks((s) => s.filter((l) => l.id !== id));
   }
 
   return (
@@ -213,7 +265,7 @@ function QuotePage() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href="https://client.smartlink.com/login"
+                href="https://smartlinklanguageservices.com/login"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-surface-lowest px-5 py-2 text-sm font-semibold text-primary shadow-soft hover:bg-white transition-colors"
@@ -221,7 +273,7 @@ function QuotePage() {
                 {t("quote.account.login")} <ArrowRight size={14} />
               </a>
               <a
-                href="https://client.smartlink.com/register"
+                href="https://smartlinklanguageservices.com/register"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-white/50 px-5 py-2 text-sm font-semibold text-muted-foreground hover:text-primary transition-colors"
@@ -389,24 +441,48 @@ function QuotePage() {
                       <p className="text-sm text-muted-foreground">
                         {t("quote.upload.linksDescription")}
                       </p>
-                      {links.map((link, idx) => (
-                        <div key={idx} className="flex gap-2">
-                          <input
-                            value={link}
-                            onChange={(e) => updateLink(idx, e.target.value)}
-                            placeholder={t("quote.upload.linkPlaceholder")}
-                            className="w-full rounded-xl border border-border/60 bg-surface-low px-4 py-3 text-base text-foreground"
-                          />
-                          <button type="button" onClick={() => removeLink(idx)} className="rounded-full p-2 text-muted-foreground hover:bg-red-50 hover:text-red-500">
-                            <X size={16} />
-                          </button>
+                      {links.map((link) => (
+                        <div key={link.id} className="space-y-1">
+                          {link.label && (
+                            <p className="text-xs text-muted-foreground">
+                              {t("quote.upload.requiredFor")} {link.label}
+                            </p>
+                          )}
+                          <div className="flex gap-2">
+                            <input
+                              value={link.url}
+                              onChange={(e) => updateLink(link.id, e.target.value)}
+                              placeholder={t("quote.upload.linkPlaceholder")}
+                              className="w-full rounded-xl border border-border/60 bg-surface-low px-4 py-3 text-base text-foreground"
+                            />
+                            {!link.required && (
+                              <button type="button" onClick={() => removeLink(link.id)} className="rounded-full p-2 text-muted-foreground hover:bg-red-50 hover:text-red-500">
+                                <X size={16} />
+                              </button>
+                            )}
+                          </div>
                         </div>
                       ))}
                       <div>
-                        <button type="button" onClick={addLink} className="inline-flex items-center gap-2 rounded-xl border border-dashed border-border/60 bg-surface-low/50 py-2 px-3 text-sm">
+                        <button type="button" onClick={() => addLink()} className="inline-flex items-center gap-2 rounded-xl border border-dashed border-border/60 bg-surface-low/50 py-2 px-3 text-sm">
                           <Plus size={14} /> {t("quote.upload.addLink")}
                         </button>
                       </div>
+                    </div>
+                  )}
+
+                  {files.some((f) => f.status === "error") && (
+                    <div className="mt-4 rounded-xl border border-amber-300/60 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                      <p>{t("quote.upload.fallbackNotice")}</p>
+                      {!useLinks && (
+                        <button
+                          type="button"
+                          onClick={() => setUseLinks(true)}
+                          className="mt-2 inline-flex items-center gap-2 rounded-lg border border-amber-400/60 px-3 py-1.5 text-xs font-medium"
+                        >
+                          {t("quote.upload.toggleLinks")}
+                        </button>
+                      )}
                     </div>
                   )}
 
